@@ -6,17 +6,17 @@
 @custom-variant scrub (&:where(.scrub-ok, .scrub-ok *));
 
 /*
- * "Lab notebook" theme — warm ink, bone paper text, one signal accent.
- * Every text/background pair below meets WCAG AA (checked: text 15.8:1, muted 7.5:1,
- * faint 5.1:1, signal 6.8:1, sage 9.5:1 on --ink).
+ * "Lab notebook" theme — true black, bone paper text, one signal accent.
+ * Every text/background pair below meets WCAG AA (checked on #000: text 17.2:1, muted 8.3:1,
+ * faint 6.1:1, signal 7.4:1, sage 10.3:1).
  */
 :root {
-  --ink: #0f0e0c;
-  --ink-raised: #171613;
-  --ink-high: #1f1d19;
+  --ink: #000000;
+  --ink-raised: #0d0d0d;
+  --ink-high: #161616;
   --paper: #ede8df;
-  --paper-muted: #a8a196;
-  --paper-faint: #8a8378;
+  --paper-muted: #a3a3a3;
+  --paper-faint: #8a8a8a;
   --signal: #ff6a3d;
   --sage: #9dbf95;
   --rule: rgba(237, 232, 223, 0.12);
@@ -670,14 +670,14 @@
 
 .scrub-ok .scene-scrim[data-side="left"] {
   background:
-    linear-gradient(90deg, rgb(15 14 12 / 0.92) 0%, rgb(15 14 12 / 0.7) 32%, rgb(15 14 12 / 0) 62%),
-    linear-gradient(0deg, rgb(15 14 12 / 0.75) 0%, rgb(15 14 12 / 0) 30%);
+    linear-gradient(90deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0) 62%),
+    linear-gradient(0deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0) 30%);
 }
 
 .scrub-ok .scene-scrim[data-side="right"] {
   background:
-    linear-gradient(270deg, rgb(15 14 12 / 0.92) 0%, rgb(15 14 12 / 0.7) 32%, rgb(15 14 12 / 0) 62%),
-    linear-gradient(0deg, rgb(15 14 12 / 0.75) 0%, rgb(15 14 12 / 0) 30%);
+    linear-gradient(270deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0) 62%),
+    linear-gradient(0deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0) 30%);
 }
 
 .scrub-ok .scene-beats {
@@ -714,7 +714,7 @@
   gap: 0.6rem;
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius);
-  background: rgb(15 14 12 / 0.7);
+  background: rgb(0 0 0 / 0.7);
   padding: 0.7rem 0.95rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;

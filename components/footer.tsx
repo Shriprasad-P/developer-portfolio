@@ -24,7 +24,7 @@ export function Footer() {
         <div className="absolute inset-0" aria-hidden="true">
           <LoopVideo base="/media/contact" className="h-full w-full object-cover object-[60%_center] opacity-80" />
           {/* Scrim keeps the headline and copy at full contrast on the left. */}
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--ink)_0%,rgb(15_14_12/0.9)_45%,rgb(15_14_12/0.25)_78%,rgb(15_14_12/0.35)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--ink)_0%,rgb(0_0_0/0.9)_45%,rgb(0_0_0/0.25)_78%,rgb(0_0_0/0.35)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(0deg,var(--ink),transparent)]" />
         </div>
       <div className="relative shell py-24 md:py-36">

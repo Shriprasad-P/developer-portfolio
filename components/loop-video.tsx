@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 
 type LoopVideoProps = {
-  /** Path without extension, e.g. "/media/paperlens" → .webm, .mp4 and -poster.jpg */
+  /** Path without extension, e.g. "/media/paperlens" → .mp4 and -poster.jpg */
   base: string
   className?: string
   /** Hero only: fetch metadata up front. Everything else waits until it is near the viewport. */
@@ -78,7 +78,7 @@ export function LoopVideo({ base, className = "h-full w-full object-cover", eage
       tabIndex={-1}
       disablePictureInPicture
     >
-      <source src={`${base}.webm`} type="video/webm" />
+      {/* H.264 MP4 only: at 1080p it came out smaller than VP9 WebM for these clips, and plays everywhere. */}
       <source src={`${base}.mp4`} type="video/mp4" />
     </video>
   )
