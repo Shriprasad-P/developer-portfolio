@@ -77,6 +77,7 @@
 
 @theme inline {
   --font-sans: "Playfair Display", "Georgia", serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -122,6 +123,14 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+  /* Playfair stays the display face; Inter carries long-form reading text. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-playfair), Georgia, serif;
   }
 }
 
@@ -172,7 +181,7 @@ html {
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.7rem;
   letter-spacing: 0.24em;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .section-title {
@@ -226,8 +235,10 @@ html {
 
 .social-icon {
   display: inline-grid;
-  height: 2.3rem;
-  width: 2.3rem;
+  height: 2.75rem;
+  width: 2.75rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: rgba(255, 255, 255, 0.78);
@@ -256,10 +267,10 @@ html {
   border-radius: 9999px;
   padding: 0.35rem 0.62rem;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   line-height: 1.1;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.64);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .status-chip {
@@ -350,6 +361,171 @@ html {
   animation: marquee-right 50s linear infinite;
 }
 
+/* Hovering a row pauses it so a word can actually be read. */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-word {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+  color: transparent;
+  transition: color 250ms ease, -webkit-text-stroke-color 250ms ease;
+}
+
+.marquee-word:hover {
+  -webkit-text-stroke-color: transparent;
+  color: #fff;
+}
+
+.sr-only-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Agent pipeline: a signal walks each stage in order (5 stages ≈ one 6.5s cycle). */
+.agent-pipeline {
+  --cycle: calc(var(--pipeline-steps, 5) * 1.3s);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.agent-pipeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.agent-pipeline-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.7rem 0.95rem;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.agent-pipeline-index {
+  color: #86a8ff;
+}
+
+.agent-pipeline-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-left: 1.4rem;
+  height: 1.6rem;
+  width: 1px;
+  background: rgba(134, 168, 255, 0.28);
+}
+
+.agent-pipeline-signal {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, #b9caff, transparent);
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.agent-pipeline[data-running="true"] .agent-pipeline-node {
+  animation: pipeline-node var(--cycle) ease-in-out infinite;
+  animation-delay: calc(var(--step) * 1.3s);
+}
+
+.agent-pipeline[data-running="true"] .agent-pipeline-signal {
+  animation: pipeline-signal-y var(--cycle) ease-in-out infinite;
+  animation-delay: calc(var(--step) * 1.3s + 0.7s);
+}
+
+@keyframes pipeline-node {
+  0%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  6%,
+  14% {
+    border-color: rgba(134, 168, 255, 0.85);
+    box-shadow: 0 0 0 1px rgba(134, 168, 255, 0.25), 0 0 24px rgba(134, 168, 255, 0.22);
+    color: #fff;
+  }
+  24% {
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.78);
+  }
+}
+
+@keyframes pipeline-signal-y {
+  0% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  9% {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pipeline-signal-x {
+  0% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  9% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .agent-pipeline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.75rem;
+  }
+
+  .agent-pipeline-item {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .agent-pipeline-link {
+    margin: 0 0.4rem;
+    height: 1px;
+    width: 2.2rem;
+  }
+
+  .agent-pipeline-signal {
+    background: linear-gradient(to right, transparent, #b9caff, transparent);
+    transform: translateX(-100%);
+  }
+
+  .agent-pipeline[data-running="true"] .agent-pipeline-signal {
+    animation-name: pipeline-signal-x;
+  }
+}
+
 @media (min-width: 768px) {
   .content-section {
     padding: 8rem 3rem;
@@ -375,5 +551,17 @@ html {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* Static final state: no travelling signal, every stage fully readable. */
+  .agent-pipeline .agent-pipeline-node,
+  .agent-pipeline .agent-pipeline-signal {
+    animation: none !important;
+  }
+
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+    transform: none !important;
   }
 }

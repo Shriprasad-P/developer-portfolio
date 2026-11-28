@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, type MouseEvent } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useRouter, usePathname } from "next/navigation"
 import { VisitorCounter } from "@/components/visitor-counter"
@@ -24,11 +24,28 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
     }
-    window.addEventListener("scroll", handleScroll)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const handleNavigation = (href: string) => {
+  // Mobile menu: lock background scroll and close on Escape.
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false)
+    }
+    window.addEventListener("keydown", handleKey)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener("keydown", handleKey)
+    }
+  }, [isMenuOpen])
+
+  const handleNavigation = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault()
     setIsMenuOpen(false)
     if (href === "#contact") {
       window.dispatchEvent(new Event("portfolio:open-contact"))
@@ -76,14 +93,15 @@ export function Navbar() {
           <ul className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navLinks.map((link, index) => (
               <li key={link.label}>
-                <button
-                  onClick={() => handleNavigation(link.href)}
-                  className="group relative font-mono text-xs tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-300"
+                <a
+                  href={link.href}
+                  onClick={(event) => handleNavigation(event, link.href)}
+                  className="group relative inline-block py-2 font-mono text-xs tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-300"
                 >
-                  <span className="text-accent mr-1">0{index + 1}</span>
+                  <span className="text-[#86a8ff] mr-1" aria-hidden="true">0{index + 1}</span>
                   {link.label.toUpperCase()}
-                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-foreground group-hover:w-full transition-all duration-300" />
-                </button>
+                  <span className="absolute bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-foreground transition-transform duration-300 group-hover:scale-x-100" />
+                </a>
               </li>
             ))}
           </ul>
@@ -93,9 +111,12 @@ export function Navbar() {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-1.5"
-              aria-label="Toggle menu"
+              className="lg:hidden relative w-11 h-11 flex flex-col items-center justify-center gap-1.5"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
             >
               <motion.span
                 animate={isMenuOpen ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }}
@@ -118,26 +139,28 @@ export function Navbar() {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             className="fixed inset-0 z-40 bg-background/95 backdrop-blur-lg lg:hidden"
           >
-            <nav className="flex flex-col items-center justify-center h-full gap-8">
+            <nav aria-label="Mobile" className="flex flex-col items-center justify-center h-full gap-6">
               {navLinks.map((link, index) => (
-                <motion.button
+                <motion.a
                   key={link.label}
-                  initial={{ opacity: 0, y: 20 }}
+                  href={link.href}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  transition={{ delay: index * 0.1 }}
-                  onClick={() => handleNavigation(link.href)}
-                  className="group text-4xl font-sans tracking-tight text-foreground"
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ delay: index * 0.05, duration: 0.3 }}
+                  onClick={(event) => handleNavigation(event, link.href)}
+                  className="group py-1 text-4xl font-sans tracking-tight text-foreground"
                 >
-                  <span className="text-accent font-mono text-sm mr-2">0{index + 1}</span>
+                  <span className="text-[#86a8ff] font-mono text-sm mr-2" aria-hidden="true">0{index + 1}</span>
                   {link.label}
-                </motion.button>
+                </motion.a>
               ))}
             </nav>
           </motion.div>

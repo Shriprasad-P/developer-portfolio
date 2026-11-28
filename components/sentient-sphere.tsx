@@ -3,6 +3,7 @@
 import { useRef, useMemo, useSyncExternalStore } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { MathUtils } from "three"
+import { useReducedMotion } from "framer-motion"
 import type { Mesh, ShaderMaterial } from "three"
 
 function Sphere() {
@@ -135,6 +136,8 @@ export function SentientSphere() {
     () => true,
     () => false,
   )
+  // Reduced motion: render a single still frame instead of a continuous loop.
+  const prefersReducedMotion = useReducedMotion()
 
   if (!mounted) {
     return (
@@ -149,6 +152,7 @@ export function SentientSphere() {
       camera={{ position: [0, 0, 5], fov: 45 }}
       className="w-full my-0 h-full py-0"
       dpr={[1, 1.5]}
+      frameloop={prefersReducedMotion ? "demand" : "always"}
       gl={{
         antialias: true,
         alpha: true,

@@ -11,7 +11,7 @@ export function FeaturedWork() {
             <p className="section-kicker">02 — SELECTED SYSTEMS</p>
             <h2 id="work-title" className="section-title">Featured <em>Work</em></h2>
           </div>
-          <p className="max-w-md font-mono text-xs leading-6 text-white/50">
+          <p className="max-w-md font-mono text-xs leading-6 text-white/65">
             Four systems built around grounded AI, controlled execution, accessible interfaces, and explainable models.
           </p>
         </div>
@@ -32,9 +32,9 @@ export function FeaturedWork() {
               </div>
 
               <div className="p-6 sm:p-8 md:p-10">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#86a8ff]">{project.eyebrow}</p>
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#86a8ff]">{project.eyebrow}</p>
                 <h3 className="mt-3 font-sans text-3xl font-light tracking-tight md:text-5xl">{project.title}</h3>
-                <p className="mt-5 max-w-2xl text-base leading-7 text-white/65 md:text-lg">{project.description}</p>
+                <p className="mt-5 max-w-2xl text-base leading-7 text-white/75 md:text-lg">{project.description}</p>
 
                 <div className="mt-7 flex flex-wrap gap-2">
                   {project.technologies.map((technology) => (
@@ -43,14 +43,10 @@ export function FeaturedWork() {
                 </div>
 
                 <details className="case-study mt-8 border-t border-white/10 pt-5">
-                  <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.16em] text-white/75 transition hover:text-white">
+                  <summary className="cursor-pointer py-2 font-mono text-xs uppercase tracking-[0.16em] text-white/75 transition hover:text-white">
                     Read case study
                   </summary>
-                  <div className="case-study-body mt-6 grid gap-6 text-sm leading-6 text-white/60">
-                    <div>
-                      <h4>Overview</h4>
-                      <p>{project.description}</p>
-                    </div>
+                  <div className="case-study-body mt-6 grid gap-6 text-sm leading-6 text-white/70">
                     <div>
                       <h4>Problem</h4>
                       <p>{project.problem}</p>
