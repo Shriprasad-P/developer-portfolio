@@ -13,12 +13,17 @@ export function ScrollFilm() {
   const rootRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [mode, setMode] = useState<"pending" | "scrub" | "loop" | "still">("pending")
+  // Portrait screens only ever show the film's centre slice, so they get a pre-cropped, pre-upscaled loop.
+  const [portrait, setPortrait] = useState(false)
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reading pre-paint DOM/media state once on mount
     setMode(reduced ? "still" : document.documentElement.classList.contains("scrub-ok") ? "scrub" : "loop")
+    setPortrait(window.matchMedia("(orientation: portrait)").matches)
   }, [])
+
+  const poster = portrait ? "/media/film-poster-portrait.jpg" : "/media/film-poster.jpg"
 
   // Dim the film as the visitor leaves the hero, so body copy always sits on a dark field.
   useEffect(() => {
@@ -93,12 +98,29 @@ export function ScrollFilm() {
   return (
     <div ref={rootRef} className="film" aria-hidden="true">
       {mode === "scrub" ? (
+        // 2560x1440, upscaled offline with lanczos + light sharpening: a Retina screen stretches it ~1.35x
+        // instead of stretching the 1080p source ~1.8x with the browser's soft filter.
         <video ref={videoRef} src="/media/film.mp4" poster="/media/film-poster.jpg" muted playsInline preload="auto" tabIndex={-1} disablePictureInPicture />
       ) : mode === "loop" ? (
-        <video ref={videoRef} src="/media/film-loop.mp4" poster="/media/film-poster.jpg" muted loop playsInline autoPlay preload="auto" tabIndex={-1} disablePictureInPicture />
+        <video
+          ref={videoRef}
+          key={portrait ? "portrait" : "landscape"}
+          src={portrait ? "/media/film-loop-portrait.mp4" : "/media/film-loop.mp4"}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="auto"
+          tabIndex={-1}
+          disablePictureInPicture
+        />
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element -- static poster frame (pending / reduced motion)
-        <img src="/media/film-poster.jpg" alt="" decoding="async" fetchPriority="high" />
+        <picture>
+          <source media="(orientation: portrait)" srcSet="/media/film-poster-portrait.jpg" />
+          {/* Static poster frame (pending / reduced motion). */}
+          <img src="/media/film-poster.jpg" alt="" decoding="async" fetchPriority="high" />
+        </picture>
       )}
       <div className="film-dim" />
     </div>
