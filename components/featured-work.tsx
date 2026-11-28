@@ -1,10 +1,9 @@
 import { ArrowUpRight } from "lucide-react"
 import { projects } from "@/lib/portfolio-data"
-import { ScrollScene } from "@/components/scroll-scene"
 
 export function FeaturedWork() {
   return (
-    <section id="work" aria-labelledby="work-title" className="chapter pb-0 md:pb-0">
+    <section id="work" aria-labelledby="work-title" className="chapter">
       <div className="shell">
         <header className="chapter-head reveal">
           <p className="chapter-label">
@@ -16,80 +15,73 @@ export function FeaturedWork() {
             </h2>
             <p className="chapter-lede">
               Four systems built around grounded AI, controlled execution, accessible interfaces, and explainable models.
-              Scroll through each one.
             </p>
           </div>
         </header>
-      </div>
 
-      {projects.map((project, index) => {
-        if (!project.media) return null
-        // Alternate the text side so four scenes in a row keep a rhythm.
-        const side = index % 2 === 0 ? "left" : "right"
-        const place = side === "left" ? "scrub:left-10" : "scrub:right-10"
-        const scrub = project.media.base.replace("/media/", "/media/scrub/")
-        const titleId = `${project.slug}-title`
-
-        return (
-          <ScrollScene
-            key={project.slug}
-            scrub={scrub}
-            loop={project.media.base}
-            height="300vh"
-            scrimSide={side}
-            labelledBy={titleId}
-            className="border-t border-rule"
-          >
-            <div className={`beat ${place} scrub:bottom-[13vh] scrub:max-w-xl`} data-from="0" data-to="0.48">
-              <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.12em]">
-                <span className="text-signal">P/{String(index + 1).padStart(2, "0")}</span>
-                <span className="text-paper-muted">{project.eyebrow}</span>
-              </p>
-              <h3 id={titleId} className="mt-4 text-[clamp(3rem,6vw,5.5rem)] leading-[0.92] text-paper">
-                {project.title}
-              </h3>
-              <p className="mt-5 text-lg leading-relaxed text-paper-muted">{project.description}</p>
-              <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={`${project.title} stack`}>
-                {project.technologies.map((technology) => (
-                  <li key={technology} className="chip bg-ink/60">
-                    {technology}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div
-              className={`beat ${place} scrub:top-1/2 scrub:max-w-xl scrub:-translate-y-1/2 scrub:border scrub:border-rule scrub:bg-ink/80 scrub:p-7 scrub:backdrop-blur-md`}
-              data-from="0.52"
-              data-to="1"
-            >
-              <p className="mono-label">How it&apos;s built — {project.media.caption.toLowerCase()}</p>
-              <ul className="mt-5 grid gap-4 border-l border-rule pl-5">
-                {project.engineering.map((item) => (
-                  <li key={item} className="text-[1.05rem] leading-relaxed text-paper">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              {project.reliability && (
-                <p className="mt-5 text-[0.95rem] leading-relaxed text-paper-muted">
-                  <span className="mono-label mr-2 text-sage">Reliability</span>
-                  {project.reliability}
+        <ol className="border-b border-rule">
+          {projects.map((project, index) => (
+            <li key={project.slug} className="reveal signal-row group border-t border-rule py-10 md:py-14">
+              <article className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-paper-faint lg:col-span-2">
+                  <span className="text-signal">P/{String(index + 1).padStart(2, "0")}</span>
                 </p>
-              )}
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="text-link mt-4"
-                aria-label={`View ${project.title} source on GitHub`}
-              >
-                View source <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </div>
-          </ScrollScene>
-        )
-      })}
+
+                <div className="lg:col-span-7">
+                  <h3 className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-none text-paper transition-colors duration-300 group-hover:text-signal">
+                    {project.title}
+                  </h3>
+                  <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper-muted">{project.description}</p>
+
+                  <details className="case-study mt-6">
+                    <summary>Read case study</summary>
+                    <div className="case-study-body mt-5 grid max-w-2xl gap-6 border-l border-rule pl-5 text-[0.95rem] leading-relaxed text-paper-muted">
+                      <div>
+                        <h4>Problem</h4>
+                        <p>{project.problem}</p>
+                      </div>
+                      <div>
+                        <h4>Architecture &amp; engineering</h4>
+                        <ul className="list-disc space-y-2 pl-5 marker:text-signal">
+                          {project.engineering.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      {project.reliability && (
+                        <div>
+                          <h4>Reliability / security</h4>
+                          <p>{project.reliability}</p>
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                </div>
+
+                <aside className="flex flex-col gap-5 lg:col-span-3" aria-label={`${project.title} details`}>
+                  <div>
+                    <p className="mono-label">Category</p>
+                    <p className="mt-1.5 text-paper">{project.eyebrow}</p>
+                  </div>
+                  <div>
+                    <p className="mono-label">Stack</p>
+                    <ul data-stagger className="mt-2 flex flex-wrap gap-1.5">
+                      {project.technologies.map((technology) => (
+                        <li key={technology} className="chip">
+                          {technology}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <a href={project.github} target="_blank" rel="noreferrer" className="text-link self-start" aria-label={`View ${project.title} source on GitHub`}>
+                    View source <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </aside>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }

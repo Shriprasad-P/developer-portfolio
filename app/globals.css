@@ -2,13 +2,11 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-/* `scrub:` utilities apply only when scroll-scrubbed scenes are active (fine pointer, motion allowed, JS on). */
-@custom-variant scrub (&:where(.scrub-ok, .scrub-ok *));
 
 /*
- * "Lab notebook" theme — true black, bone paper text, one signal accent.
+ * "Lab notebook" theme — true black, bone paper text, one blue signal accent (matches the film).
  * Every text/background pair below meets WCAG AA (checked on #000: text 17.2:1, muted 8.3:1,
- * faint 6.1:1, signal 7.4:1, sage 10.3:1).
+ * faint 6.1:1, signal (blue) 8.5:1, sage 10.3:1).
  */
 :root {
   --ink: #000000;
@@ -17,7 +15,7 @@
   --paper: #ede8df;
   --paper-muted: #a3a3a3;
   --paper-faint: #8a8a8a;
-  --signal: #ff6a3d;
+  --signal: #6aa8f2;
   --sage: #9dbf95;
   --rule: rgba(237, 232, 223, 0.12);
   --rule-strong: rgba(237, 232, 223, 0.24);
@@ -538,10 +536,10 @@
 @keyframes status-live {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 106, 61, 0.55);
+    box-shadow: 0 0 0 0 rgba(106, 168, 242, 0.55);
   }
   60% {
-    box-shadow: 0 0 0 5px rgba(255, 106, 61, 0);
+    box-shadow: 0 0 0 5px rgba(106, 168, 242, 0);
   }
 }
 
@@ -597,166 +595,145 @@
   background-size: 0% 2px;
 }
 
-/* ---------- Scroll scenes (Apple-style pinned, scroll-scrubbed video) ----------
- * Default (no JS, touch, reduced motion): a normal stacked layout — clip on top, every beat visible.
- * With .scrub-ok on <html>: the section becomes tall, the stage pins to the viewport, the video is
- * scrubbed by scroll progress, and beats fade in/out across their [from, to] range.
- */
-.scene {
-  position: relative;
+/* ---------- Agent pipeline (AI Labs) ---------- */
+
+.agent-pipeline {
+  --cycle: calc(var(--pipeline-steps, 5) * 1.3s);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
 }
 
-.scene-stage {
-  position: relative;
+.agent-pipeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-.scene-media {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--ink);
-}
-
-.scene-media video,
-.scene-media img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
-
-.scene-scrim {
-  display: none;
-}
-
-.scene-beats {
-  position: relative;
-  display: grid;
-  gap: 2.5rem;
-  padding-block: 2.5rem 1rem;
-}
-
-.scrub-ok .scene {
-  height: var(--scene-h, 300vh);
-}
-
-.scrub-ok .scene-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-}
-
-.scrub-ok .scene-media {
-  position: absolute;
-  inset: 0;
-  aspect-ratio: auto;
-}
-
-/* Slow camera push tied to scroll: --p is the scene's 0→1 progress, written every frame. */
-.scrub-ok .scene-media video,
-.scrub-ok .scene-media img {
-  /* Native 1080p at 1×, gentle push to 1.04× — keeps upscaling (and softness) to a minimum. */
-  transform: scale(calc(1 + var(--p, 0) * 0.04));
-  transform-origin: center;
-}
-
-.scrub-ok .scene-scrim {
-  display: block;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.scrub-ok .scene-scrim[data-side="left"] {
-  background:
-    linear-gradient(90deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0) 62%),
-    linear-gradient(0deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0) 30%);
-}
-
-.scrub-ok .scene-scrim[data-side="right"] {
-  background:
-    linear-gradient(270deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0) 62%),
-    linear-gradient(0deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0) 30%);
-}
-
-.scrub-ok .scene-beats {
-  position: absolute;
-  inset: 0;
-  display: block;
-  padding: 0;
-  pointer-events: none;
-}
-
-.scrub-ok .beat {
-  position: absolute;
-  opacity: 0;
-  pointer-events: auto;
-  will-change: opacity, transform;
-}
-
-/* First beat is visible before the engine's first frame, so nothing flashes. */
-.scrub-ok .beat[data-from="0"] {
-  opacity: 1;
-}
-
-/* Hero: the sphere sits right of the left-aligned beats, then glides to centre for the proof strip
-   (progress 0.65 → 0.75). */
-.scrub-ok .hero-scene .scene-media video,
-.scrub-ok .hero-scene .scene-media img {
-  translate: calc(clamp(0, (0.75 - var(--p, 0)) * 10, 1) * 18vw) 0;
-}
-
-/* Scroll-linked steps (AI Labs pipeline). */
-.pipe-step {
+.agent-pipeline-node {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius);
-  background: rgb(0 0 0 / 0.7);
+  background: var(--ink);
   padding: 0.7rem 0.95rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
   color: var(--paper-muted);
   white-space: nowrap;
-  transition: border-color 300ms var(--ease-out), color 300ms var(--ease-out), background-color 300ms var(--ease-out);
 }
 
-.pipe-step b {
-  font-weight: 400;
+.agent-pipeline-index {
   color: var(--signal);
 }
 
-.scrub-ok .pipe-step.is-on {
-  border-color: var(--signal);
-  background: rgb(255 106 61 / 0.1);
-  color: var(--paper);
+.agent-pipeline-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-left: 1.4rem;
+  height: 1.6rem;
+  width: 1px;
+  background: var(--rule-strong);
 }
 
-/* Scroll cue in the hero. */
-.scroll-cue {
-  display: none;
+.agent-pipeline-signal {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, var(--signal), transparent);
+  opacity: 0;
+  transform: translateY(-100%);
 }
 
-.scrub-ok .scroll-cue {
-  display: flex;
+.agent-pipeline[data-running="true"] .agent-pipeline-node {
+  animation: pipeline-node var(--cycle) ease-in-out infinite;
+  animation-delay: calc(var(--step) * 1.3s);
 }
 
-.scroll-cue span:last-child {
-  animation: cue 1.8s var(--ease-in-out) infinite;
+.agent-pipeline[data-running="true"] .agent-pipeline-signal {
+  animation: pipeline-signal-y var(--cycle) ease-in-out infinite;
+  animation-delay: calc(var(--step) * 1.3s + 0.7s);
 }
 
-@keyframes cue {
+@keyframes pipeline-node {
   0%,
+  24%,
   100% {
-    transform: translateY(0);
-    opacity: 0.4;
+    border-color: var(--rule-strong);
+    color: var(--paper-muted);
   }
-  50% {
-    transform: translateY(6px);
+  6%,
+  14% {
+    border-color: var(--signal);
+    color: var(--paper);
+  }
+}
+
+@keyframes pipeline-signal-y {
+  0% {
     opacity: 1;
+    transform: translateY(-100%);
   }
+  9% {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pipeline-signal-x {
+  0% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  9% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* ---------- Scroll film (one Veo take behind the whole page) ----------
+ * Fixed full-viewport layer. On desktop the video is scrubbed by whole-page scroll progress;
+ * on touch it loops; with reduced motion it is the still poster. --film-dim is written by
+ * ScrollFilm: light over the hero, darker behind reading sections.
+ */
+.film {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.film video,
+.film img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .film video,
+  .film img {
+    translate: calc(var(--film-shift, 1) * 18vw) 0;
+  }
+}
+
+.film-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: var(--film-dim, 0.2);
 }
 
 /* ---------- Breakpoints ---------- */
@@ -786,6 +763,32 @@
 }
 
 @media (min-width: 1024px) {
+  .agent-pipeline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.75rem;
+  }
+
+  .agent-pipeline-item {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .agent-pipeline-link {
+    margin: 0 0.4rem;
+    height: 1px;
+    width: 2.2rem;
+  }
+
+  .agent-pipeline-signal {
+    background: linear-gradient(to right, transparent, var(--signal), transparent);
+    transform: translateX(-100%);
+  }
+
+  .agent-pipeline[data-running="true"] .agent-pipeline-signal {
+    animation-name: pipeline-signal-x;
+  }
 }
 }
 
@@ -819,6 +822,11 @@
   }
 
   .status-open::before {
+    animation: none !important;
+  }
+
+  .agent-pipeline .agent-pipeline-node,
+  .agent-pipeline .agent-pipeline-signal {
     animation: none !important;
   }
 }

@@ -95,7 +95,6 @@ export function Research() {
 
         <div data-stagger className="grid gap-px border border-rule bg-rule lg:grid-cols-[1.25fr_1fr]">
           <article className="bg-ink p-6 md:p-10">
-            <LoopFigure base="/media/research" figure={8} caption="Flagging the outlier output" className="mb-8" />
             <span className="status status-merged">Research contribution — ICICTA 2026</span>
             <h3 className="mt-6 text-3xl leading-tight text-paper md:text-4xl">
               ReCoD: A Lightweight Framework for Hallucination Detection in Large Language Models

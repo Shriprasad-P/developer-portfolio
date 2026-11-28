@@ -18,7 +18,7 @@ export function Footer() {
   }, [])
 
   return (
-    <footer className="border-t border-rule">
+    <footer className="border-t border-rule bg-ink">
       <div className="relative overflow-hidden">
         {/* Fig. 09 — threads converging on one node: a connection being made. Decorative. */}
         <div className="absolute inset-0" aria-hidden="true">

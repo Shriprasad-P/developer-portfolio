@@ -8,10 +8,12 @@ import { FeaturedWork } from "@/components/featured-work"
 import { Certifications, OpenSource, Research } from "@/components/evidence-sections"
 import { AILabs } from "@/components/ai-labs"
 import { RevealObserver } from "@/components/reveal-observer"
+import { ScrollFilm } from "@/components/scroll-film"
 
 export default function Home() {
   return (
     <SmoothScroll>
+      <ScrollFilm />
       <RevealObserver />
       <Navbar />
       <main id="main">
