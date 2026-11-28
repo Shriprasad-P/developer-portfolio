@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* `scrub:` utilities apply only when scroll-scrubbed scenes are active (fine pointer, motion allowed, JS on). */
+@custom-variant scrub (&:where(.scrub-ok, .scrub-ok *));
 
 /*
  * "Lab notebook" theme — warm ink, bone paper text, one signal accent.
@@ -427,112 +429,6 @@
   color: var(--paper);
 }
 
-/* ---------- Agent pipeline (AI Labs) ---------- */
-
-.agent-pipeline {
-  --cycle: calc(var(--pipeline-steps, 5) * 1.3s);
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-.agent-pipeline-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.agent-pipeline-node {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
-  background: var(--ink);
-  padding: 0.7rem 0.95rem;
-  color: var(--paper-muted);
-  white-space: nowrap;
-}
-
-.agent-pipeline-index {
-  color: var(--signal);
-}
-
-.agent-pipeline-link {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  margin-left: 1.4rem;
-  height: 1.6rem;
-  width: 1px;
-  background: var(--rule-strong);
-}
-
-.agent-pipeline-signal {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent, var(--signal), transparent);
-  opacity: 0;
-  transform: translateY(-100%);
-}
-
-.agent-pipeline[data-running="true"] .agent-pipeline-node {
-  animation: pipeline-node var(--cycle) ease-in-out infinite;
-  animation-delay: calc(var(--step) * 1.3s);
-}
-
-.agent-pipeline[data-running="true"] .agent-pipeline-signal {
-  animation: pipeline-signal-y var(--cycle) ease-in-out infinite;
-  animation-delay: calc(var(--step) * 1.3s + 0.7s);
-}
-
-@keyframes pipeline-node {
-  0%,
-  24%,
-  100% {
-    border-color: var(--rule-strong);
-    color: var(--paper-muted);
-  }
-  6%,
-  14% {
-    border-color: var(--signal);
-    color: var(--paper);
-  }
-}
-
-@keyframes pipeline-signal-y {
-  0% {
-    opacity: 1;
-    transform: translateY(-100%);
-  }
-  9% {
-    opacity: 1;
-    transform: translateY(100%);
-  }
-  10%,
-  100% {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-}
-
-@keyframes pipeline-signal-x {
-  0% {
-    opacity: 1;
-    transform: translateX(-100%);
-  }
-  9% {
-    opacity: 1;
-    transform: translateX(100%);
-  }
-  10%,
-  100% {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-}
-
 /* ---------- Reveal on scroll (content stays visible without JS) ---------- */
 
 /*
@@ -701,6 +597,167 @@
   background-size: 0% 2px;
 }
 
+/* ---------- Scroll scenes (Apple-style pinned, scroll-scrubbed video) ----------
+ * Default (no JS, touch, reduced motion): a normal stacked layout — clip on top, every beat visible.
+ * With .scrub-ok on <html>: the section becomes tall, the stage pins to the viewport, the video is
+ * scrubbed by scroll progress, and beats fade in/out across their [from, to] range.
+ */
+.scene {
+  position: relative;
+}
+
+.scene-stage {
+  position: relative;
+}
+
+.scene-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.scene-media video,
+.scene-media img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.scene-scrim {
+  display: none;
+}
+
+.scene-beats {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 2.5rem 1rem;
+}
+
+.scrub-ok .scene {
+  height: var(--scene-h, 300vh);
+}
+
+.scrub-ok .scene-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.scrub-ok .scene-media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+/* Slow camera push tied to scroll: --p is the scene's 0→1 progress, written every frame. */
+.scrub-ok .scene-media video,
+.scrub-ok .scene-media img {
+  transform: scale(calc(1.02 + var(--p, 0) * 0.08));
+  transform-origin: center;
+}
+
+.scrub-ok .scene-scrim {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scrub-ok .scene-scrim[data-side="left"] {
+  background:
+    linear-gradient(90deg, rgb(15 14 12 / 0.92) 0%, rgb(15 14 12 / 0.7) 32%, rgb(15 14 12 / 0) 62%),
+    linear-gradient(0deg, rgb(15 14 12 / 0.75) 0%, rgb(15 14 12 / 0) 30%);
+}
+
+.scrub-ok .scene-scrim[data-side="right"] {
+  background:
+    linear-gradient(270deg, rgb(15 14 12 / 0.92) 0%, rgb(15 14 12 / 0.7) 32%, rgb(15 14 12 / 0) 62%),
+    linear-gradient(0deg, rgb(15 14 12 / 0.75) 0%, rgb(15 14 12 / 0) 30%);
+}
+
+.scrub-ok .scene-beats {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  pointer-events: none;
+}
+
+.scrub-ok .beat {
+  position: absolute;
+  opacity: 0;
+  pointer-events: auto;
+  will-change: opacity, transform;
+}
+
+/* First beat is visible before the engine's first frame, so nothing flashes. */
+.scrub-ok .beat[data-from="0"] {
+  opacity: 1;
+}
+
+/* Hero: the sphere sits right of the left-aligned beats, then glides to centre for the proof strip
+   (progress 0.65 → 0.75). */
+.scrub-ok .hero-scene .scene-media video,
+.scrub-ok .hero-scene .scene-media img {
+  translate: calc(clamp(0, (0.75 - var(--p, 0)) * 10, 1) * 18vw) 0;
+}
+
+/* Scroll-linked steps (AI Labs pipeline). */
+.pipe-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: rgb(15 14 12 / 0.7);
+  padding: 0.7rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--paper-muted);
+  white-space: nowrap;
+  transition: border-color 300ms var(--ease-out), color 300ms var(--ease-out), background-color 300ms var(--ease-out);
+}
+
+.pipe-step b {
+  font-weight: 400;
+  color: var(--signal);
+}
+
+.scrub-ok .pipe-step.is-on {
+  border-color: var(--signal);
+  background: rgb(255 106 61 / 0.1);
+  color: var(--paper);
+}
+
+/* Scroll cue in the hero. */
+.scroll-cue {
+  display: none;
+}
+
+.scrub-ok .scroll-cue {
+  display: flex;
+}
+
+.scroll-cue span:last-child {
+  animation: cue 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
 /* ---------- Breakpoints ---------- */
 
 @media (min-width: 768px) {
@@ -728,32 +785,6 @@
 }
 
 @media (min-width: 1024px) {
-  .agent-pipeline {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: 0.75rem;
-  }
-
-  .agent-pipeline-item {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .agent-pipeline-link {
-    margin: 0 0.4rem;
-    height: 1px;
-    width: 2.2rem;
-  }
-
-  .agent-pipeline-signal {
-    background: linear-gradient(to right, transparent, var(--signal), transparent);
-    transform: translateX(-100%);
-  }
-
-  .agent-pipeline[data-running="true"] .agent-pipeline-signal {
-    animation-name: pipeline-signal-x;
-  }
 }
 }
 
@@ -769,11 +800,6 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .agent-pipeline .agent-pipeline-node,
-  .agent-pipeline .agent-pipeline-signal {
-    animation: none !important;
   }
 
   .js-motion .reveal:not(.is-visible),

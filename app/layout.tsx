@@ -72,8 +72,16 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${instrumentSerif.variable} ${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased overflow-x-hidden">
+        {/* Runs before first paint: enable scroll-scrubbed scenes only for a fine pointer with motion allowed.
+            Touch, reduced motion and no-JS keep the stacked layout, so nothing jumps after load. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var m=window.matchMedia;if(m('(pointer: fine)').matches&&!m('(prefers-reduced-motion: reduce)').matches&&window.innerWidth>=900)document.documentElement.classList.add('scrub-ok')}catch(e){}",
+          }}
+        />
         <div className="noise-overlay" />
         <GSAPRegistry />
         {children}
