@@ -1,110 +1,54 @@
-import { ArrowUpRight } from "lucide-react"
-import {
-  certifications,
-  collaborativeContribution,
-  mergedContributions,
-  type Contribution,
-} from "@/lib/portfolio-data"
+import { ArrowUpRight, Award, FileText } from "lucide-react"
+import { activeContributions, certifications, collaborativeContribution, mergedContributions, priorContribution, type Contribution } from "@/lib/portfolio-data"
 
-const statusStyle: Record<Contribution["status"], { className: string; label: string }> = {
-  Merged: { className: "status-merged", label: "Merged" },
-  "Merged collaborative contribution": { className: "status-merged", label: "Merged · collab" },
-  Open: { className: "status-open", label: "Open" },
-  "Closed — Not Merged": { className: "status-closed", label: "Closed" },
-}
-
-function LedgerRow({ contribution }: { contribution: Contribution }) {
-  const status = statusStyle[contribution.status]
+function ContributionCard({ contribution }: { contribution: Contribution }) {
   return (
-    <li>
-      <a href={contribution.url} target="_blank" rel="noreferrer" className="ledger-row group">
-        <span className="text-paper">{contribution.ecosystem}</span>
-        <span className="font-mono text-xs text-paper-faint">{contribution.pullRequest}</span>
-        <span className="text-[0.95rem] text-paper-muted">{contribution.title ?? "Pull request under review"}</span>
-        <span className="flex items-center gap-3">
-          <span className={`status ${status.className}`}>{status.label}</span>
-          <ArrowUpRight size={15} aria-hidden="true" className="text-paper-faint transition-colors group-hover:text-signal" />
-        </span>
-      </a>
-    </li>
-  )
-}
-
-function LedgerGroup({ title, items }: { title: string; items: Contribution[] }) {
-  return (
-    <div className="reveal">
-      <h3 className="mono-label mb-3">{title}</h3>
-      <ul data-stagger>
-        {items.map((contribution) => (
-          <LedgerRow key={contribution.url} contribution={contribution} />
-        ))}
-      </ul>
-    </div>
+    <article className="contribution-card">
+      <div className="flex items-start justify-between gap-3"><h3>{contribution.ecosystem}</h3><span className="status-chip">{contribution.status}</span></div>
+      <p className="mt-3 font-mono text-[11px] tracking-[0.14em] text-[#b9caff]">{contribution.pullRequest}</p>
+      {contribution.title && <p className="mt-3 text-sm leading-6 text-white/60">{contribution.title}</p>}
+      <a className="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/75 hover:text-white" href={contribution.url} target="_blank" rel="noreferrer">View contribution <ArrowUpRight size={15} aria-hidden="true" /></a>
+    </article>
   )
 }
 
 export function OpenSource() {
   return (
-    <section id="open-source" aria-labelledby="open-source-title" className="chapter">
-      <div className="shell">
-        <header className="chapter-head reveal">
-          <p className="chapter-label">
-            <b>04</b> Production ecosystems
-          </p>
-          <div>
-            <h2 id="open-source-title" className="chapter-title">
-              Open <em>source</em>
-            </h2>
-            <p className="chapter-lede">
-              {mergedContributions.length} merged upstream contributions across Python, AI, observability, and developer-tool
-              ecosystems.
-            </p>
-          </div>
-        </header>
-
-
-        <div className="grid gap-12">
-          <LedgerGroup title="Merged upstream" items={mergedContributions} />
-          <LedgerGroup title="Merged collaborative work" items={[collaborativeContribution]} />
-        </div>
+    <section id="open-source" aria-labelledby="open-source-title" className="content-section">
+      <div className="section-intro">
+        <p className="section-kicker">03 — PRODUCTION ECOSYSTEMS</p>
+        <h2 id="open-source-title" className="section-title">Open <em>Source</em></h2>
+        <p className="mt-5 max-w-2xl leading-7 text-white/60">4+ merged upstream contributions across major Python, AI, observability, and developer-tool ecosystems.</p>
       </div>
+      <div className="mb-10"><p className="section-kicker text-[#86a8ff]">MERGED UPSTREAM</p><div className="contribution-grid">{mergedContributions.map((contribution) => <ContributionCard key={contribution.url} contribution={contribution} />)}</div></div>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <article className="evidence-card"><p className="section-kicker text-[#86a8ff]">COLLABORATIVE WORK</p><ContributionCard contribution={collaborativeContribution} /></article>
+        <article className="evidence-card"><p className="section-kicker text-[#86a8ff]">CLOSED / PRIOR CONTRIBUTION</p><ContributionCard contribution={priorContribution} /></article>
+      </div>
+      <div className="mt-10"><p className="section-kicker text-[#86a8ff]">ACTIVE CONTRIBUTIONS</p><div className="contribution-grid">{activeContributions.map((contribution) => <ContributionCard key={contribution.url} contribution={contribution} />)}</div></div>
     </section>
   )
 }
 
 export function Research() {
   return (
-    <section id="research" aria-labelledby="research-title" className="chapter">
-      <div className="shell">
-        <header className="chapter-head reveal">
-          <p className="chapter-label">
-            <b>05</b> Inquiry
-          </p>
-          <h2 id="research-title" className="chapter-title">
-            Research &amp; <em>publications</em>
-          </h2>
-        </header>
-
-        <div data-stagger className="grid gap-px border border-rule bg-rule lg:grid-cols-[1.25fr_1fr]">
-          <article className="bg-ink p-6 md:p-10">
-            <span className="status status-merged">Research contribution — ICICTA 2026</span>
-            <h3 className="mt-6 text-3xl leading-tight text-paper md:text-4xl">
-              ReCoD: A Lightweight Framework for Hallucination Detection in Large Language Models
-            </h3>
-            <p className="mt-5 max-w-2xl leading-relaxed text-paper-muted">
-              Venue recorded in the available project brief: ICICTA 2026. Publication acceptance, authors, DOI, proceedings, and
-              paper URL are not shown because they were not available for verification in the portfolio source.
-            </p>
-          </article>
-          <article className="bg-ink p-6 md:p-10">
-            <span className="status status-open">Research in progress</span>
-            <h3 className="mt-6 text-3xl leading-tight text-paper">LLM Memory Degradation &amp; Self-Repair in Long-Running Agents</h3>
-            <p className="mt-5 leading-relaxed text-paper-muted">
-              Experimental research into diagnosing memory degradation in long-running LLM agents and evaluating evidence-grounded
-              repair strategies with independent verification.
-            </p>
-          </article>
-        </div>
+    <section id="research" aria-labelledby="research-title" className="content-section border-t border-white/10">
+      <div className="section-intro">
+        <p className="section-kicker">04 — INQUIRY</p>
+        <h2 id="research-title" className="section-title">Research & <em>Publications</em></h2>
+      </div>
+      <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
+        <article className="evidence-card">
+          <div className="flex flex-wrap items-start justify-between gap-4"><FileText className="text-[#86a8ff]" aria-hidden="true" /><span className="status-chip">Research Contribution — ICICTA 2026</span></div>
+          <h3 className="mt-7 max-w-3xl text-2xl font-light leading-tight md:text-3xl">ReCoD: A Lightweight Framework for Hallucination Detection in Large Language Models</h3>
+          <p className="mt-5 max-w-2xl leading-7 text-white/60">Venue recorded in the available project brief: ICICTA 2026. Publication acceptance, authors, DOI, proceedings, and paper URL are not shown because they were not available for verification in the portfolio source.</p>
+        </article>
+        <article className="evidence-card">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#86a8ff]">Research & experiments</p>
+          <h3 className="mt-5 text-2xl font-light leading-tight">LLM Memory Degradation & Self-Repair in Long-Running Agents</h3>
+          <p className="mt-5 leading-7 text-white/60">Experimental research into diagnosing memory degradation in long-running LLM agents and evaluating evidence-grounded repair strategies with independent verification.</p>
+          <span className="status-chip mt-7">Research in Progress</span>
+        </article>
       </div>
     </section>
   )
@@ -112,59 +56,26 @@ export function Research() {
 
 export function Certifications() {
   return (
-    <section id="certifications" aria-labelledby="certifications-title" className="chapter">
-      <div className="shell">
-        <header className="chapter-head reveal">
-          <p className="chapter-label">
-            <b>06</b> Credentials
-          </p>
-          <h2 id="certifications-title" className="chapter-title">
-            Certifi<em>cations</em>
-          </h2>
-        </header>
-
-        <div data-stagger className="grid gap-px border border-rule bg-rule md:grid-cols-2">
-          {certifications.map((credential) => (
-            <article key={credential.credentialId ?? credential.title} className="flex flex-col bg-ink p-6 md:p-10">
-              <p className="mono-label">{credential.issuer}</p>
-              <h3 className="mt-3 text-3xl leading-tight text-paper">{credential.title}</h3>
-              {(credential.issuedAt || credential.credentialId || credential.recognition) && (
-                <dl className="mt-8 grid gap-3 border-t border-rule pt-5 font-mono text-xs">
-                  {credential.issuedAt && (
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-paper-faint">Issued</dt>
-                      <dd className="text-right text-paper">{credential.issuedAt}</dd>
-                    </div>
-                  )}
-                  {credential.credentialId && (
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-paper-faint">Credential ID</dt>
-                      <dd className="text-right text-paper">{credential.credentialId}</dd>
-                    </div>
-                  )}
-                  {credential.recognition && (
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-paper-faint">Recognition</dt>
-                      <dd className="text-right text-paper">{credential.recognition}</dd>
-                    </div>
-                  )}
-                </dl>
-              )}
-              <ul className="mt-6 flex flex-wrap gap-1.5">
-                {credential.skills.map((skill) => (
-                  <li className="chip" key={skill}>
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-              {credential.verificationUrl && (
-                <a className="text-link mt-auto self-start pt-6" href={credential.verificationUrl} target="_blank" rel="noreferrer">
-                  View profile <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
+    <section id="certifications" aria-labelledby="certifications-title" className="content-section border-t border-white/10">
+      <div className="section-intro">
+        <p className="section-kicker">05 — CREDENTIALS</p>
+        <h2 id="certifications-title" className="section-title">Certifi<em>cations</em></h2>
+      </div>
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {certifications.map((credential) => (
+          <article key={credential.credentialId ?? credential.title} className="credential-card">
+            <div className="evidence-mark" aria-hidden="true"><Award size={26} /></div>
+            <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.18em] text-[#86a8ff]">{credential.issuer}</p>
+            <h3 className="mt-3 text-2xl font-light leading-tight">{credential.title}</h3>
+            {(credential.issuedAt || credential.credentialId || credential.recognition) && <dl className="mt-8 space-y-3 border-t border-white/10 pt-5 font-mono text-xs text-white/55">
+              {credential.issuedAt && <div className="flex justify-between gap-4"><dt>Issued</dt><dd className="text-right text-white/80">{credential.issuedAt}</dd></div>}
+              {credential.credentialId && <div className="flex justify-between gap-4"><dt>Credential ID</dt><dd className="text-right text-white/80">{credential.credentialId}</dd></div>}
+              {credential.recognition && <div className="flex justify-between gap-4"><dt>Recognition</dt><dd className="text-right text-white/80">{credential.recognition}</dd></div>}
+            </dl>}
+            <div className="mt-7 flex flex-wrap gap-2">{credential.skills.map((skill) => <span className="tech-chip" key={skill}>{skill}</span>)}</div>
+            {credential.verificationUrl && <a className="project-link mt-7" href={credential.verificationUrl} target="_blank" rel="noreferrer">View profile <ArrowUpRight size={17} aria-hidden="true" /></a>}
+          </article>
+        ))}
       </div>
     </section>
   )

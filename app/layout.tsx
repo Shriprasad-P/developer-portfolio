@@ -1,31 +1,20 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google"
+import { Playfair_Display, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { GSAPRegistry } from "@/components/gsap-registry"
 import { ContactModal } from "@/components/contact-modal"
 import { profile, projects } from "@/lib/portfolio-data"
 import "./globals.css"
 
-// Display serif for headings, Geist for reading text, Geist Mono for labels and data.
-const instrumentSerif = Instrument_Serif({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-})
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
+  variable: "--font-playfair",
 })
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-  display: "swap",
 })
 
 export const metadata: Metadata = {
@@ -52,7 +41,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#1a1a1a",
 }
 
 export default function RootLayout({
@@ -72,16 +61,9 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${playfair.variable} ${geistMono.variable}`}>
       <body className="font-sans antialiased overflow-x-hidden">
-        {/* Runs before first paint: scrub the scroll film only for a fine pointer, ≥900px, with motion allowed.
-            Touch gets the looping film, reduced motion the still poster. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{var m=window.matchMedia;if(m('(pointer: fine)').matches&&!m('(prefers-reduced-motion: reduce)').matches&&window.innerWidth>=900)document.documentElement.classList.add('scrub-ok')}catch(e){}",
-          }}
-        />
+        <div className="noise-overlay" />
         <GSAPRegistry />
         {children}
         <ContactModal />
