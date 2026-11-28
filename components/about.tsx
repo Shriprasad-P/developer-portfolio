@@ -23,6 +23,9 @@ export function About() {
   const bioRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    // Reduced motion: skip scroll-driven animation entirely; content renders in its final state.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
     const ctx = gsap.context(() => {
       // Header Animation
       gsap.fromTo(
@@ -99,7 +102,7 @@ export function About() {
         ref={headerRef}
         className="px-8 md:px-12 mb-0 py-20"
       >
-        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">06 — BIOGRAPHY</p>
+        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">07 — BIOGRAPHY</p>
         <h2 className="font-sans text-3xl md:text-5xl font-light italic">Built with care for the <span className="not-italic">real world.</span></h2>
       </div>
 
@@ -133,7 +136,7 @@ export function About() {
         className="px-8 md:px-12 py-20 max-w-4xl"
       >
           <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-8">ABOUT</p>
-          <div className="space-y-6 font-sans text-lg md:text-xl text-muted-foreground font-light leading-relaxed">
+          <div className="max-w-[65ch] space-y-6 text-lg md:text-xl text-white/75 leading-relaxed">
             <p>
             I&apos;m an MCA student and AI-focused software engineer building agentic systems, research tools, and full-stack products.
             My work spans LLM agents, retrieval systems, FastAPI/Next.js applications, computer vision, developer infrastructure,

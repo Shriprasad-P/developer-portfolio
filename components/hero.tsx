@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useEffect } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import dynamic from "next/dynamic"
 import gsap from "gsap"
 import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react"
@@ -20,13 +20,14 @@ export function Hero() {
     offset: ["start start", "end start"],
   })
 
+  const prefersReducedMotion = useReducedMotion()
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8])
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.92])
 
   const titleRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (titleRef.current) {
+    if (titleRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       gsap.fromTo(
         titleRef.current,
         { opacity: 0, y: 40 },
@@ -44,10 +45,10 @@ export function Hero() {
       <div className="absolute inset-0 z-[1] bg-black/20 pointer-events-none" />
 
       {/* Typography Overlay */}
-      <motion.div style={{ opacity, scale }} className="relative z-10 flex min-h-[760px] h-full flex-col justify-between p-6 pt-28 sm:p-8 sm:pt-32 md:px-12 md:py-20">
+      <motion.div style={prefersReducedMotion ? undefined : { opacity, scale }} className="relative z-10 flex min-h-[760px] h-full flex-col justify-between p-6 pt-28 sm:p-8 sm:pt-32 md:px-12 md:py-20">
         {/* Top Left */}
         <div ref={titleRef} className="drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)]">
-          <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-2">01 — SHRIPRASAD PATIL</p>
+          <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-2">01 — INTRODUCTION</p>
           <h1 className="font-sans text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-balance">
             Shriprasad
             <br />
@@ -64,16 +65,16 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="w-full max-w-[40rem] self-end text-right drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)]"
         >
-          <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-3">02 — PRACTICE</p>
+          <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-3">PRACTICE</p>
           <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-balance">
             AI-Native
             <br />
             <span className="italic">Software Engineer</span>
           </h2>
-          <p className="mt-5 max-w-md font-mono text-xs leading-6 text-white/65 sm:text-sm">
+          <p className="ml-auto mt-5 max-w-md text-sm leading-6 text-white/75 sm:text-base">
             I build agentic systems, AI-powered products, research tools, and production-grade developer infrastructure.
           </p>
-          <p className="mt-3 max-w-lg font-mono text-[11px] leading-5 text-white/40">
+          <p className="ml-auto mt-3 max-w-lg font-mono text-xs leading-5 text-white/60">
             LLM agents · retrieval systems · computer vision · FastAPI · Next.js · full-stack AI engineering
           </p>
           <div className="mt-7 flex flex-wrap justify-end gap-3">
@@ -101,7 +102,7 @@ export function Hero() {
           transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
           className="flex flex-col items-center gap-2"
         >
-          <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">Scroll</span>
+          <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">Scroll</span>
           <div className="w-px h-8 bg-gradient-to-b from-white/50 to-transparent" />
         </motion.div>
       </motion.div>
