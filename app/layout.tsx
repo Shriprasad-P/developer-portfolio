@@ -1,25 +1,30 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Playfair_Display, Geist_Mono, Inter } from "next/font/google"
+import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { GSAPRegistry } from "@/components/gsap-registry"
 import { ContactModal } from "@/components/contact-modal"
 import { profile, projects } from "@/lib/portfolio-data"
 import "./globals.css"
 
-const playfair = Playfair_Display({
+// Display serif for headings, Geist for reading text, Geist Mono for labels and data.
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+})
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
 })
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-})
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
   display: "swap",
 })
 
@@ -47,7 +52,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1a1a1a",
+  themeColor: "#0f0e0c",
 }
 
 export default function RootLayout({
@@ -67,8 +72,8 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" className={`${playfair.variable} ${geistMono.variable} ${inter.variable}`}>
-      <body className="font-body antialiased overflow-x-hidden">
+    <html lang="en" className={`${instrumentSerif.variable} ${geist.variable} ${geistMono.variable}`}>
+      <body className="font-sans antialiased overflow-x-hidden">
         <div className="noise-overlay" />
         <GSAPRegistry />
         {children}

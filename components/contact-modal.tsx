@@ -56,7 +56,7 @@ export function ContactModal() {
           role="presentation"
         >
           <motion.div
-            className="relative w-full max-w-2xl rounded-2xl border border-white/15 bg-[#101010] p-5 shadow-2xl sm:p-8"
+            className="relative w-full max-w-2xl rounded border border-rule-strong bg-ink-raised p-5 shadow-2xl sm:p-8"
             initial={{ opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -66,7 +66,7 @@ export function ContactModal() {
             aria-modal="true"
             aria-labelledby="contact-modal-title"
           >
-            <button type="button" onClick={() => setIsOpen(false)} className="absolute right-4 top-4 z-10 rounded-full p-2 text-white/65 transition hover:bg-white/10 hover:text-white" aria-label="Close contact form">
+            <button type="button" onClick={() => setIsOpen(false)} className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded text-paper-muted transition hover:bg-ink-high hover:text-paper" aria-label="Close contact form">
               <X size={20} aria-hidden="true" />
             </button>
             <ContactForm variant="modal" />

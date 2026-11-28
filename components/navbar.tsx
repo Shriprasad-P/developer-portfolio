@@ -1,17 +1,16 @@
 "use client"
 
-import { useState, useEffect, type MouseEvent } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { useRouter, usePathname } from "next/navigation"
+import { useEffect, useState, type MouseEvent } from "react"
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion"
+import { usePathname, useRouter } from "next/navigation"
 import { VisitorCounter } from "@/components/visitor-counter"
 
 const navLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Open Source", href: "#open-source" },
-  { label: "Research", href: "#research" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "#work", number: "02" },
+  { label: "Labs", href: "#ai-labs", number: "03" },
+  { label: "Open source", href: "#open-source", number: "04" },
+  { label: "Research", href: "#research", number: "05" },
+  { label: "About", href: "#about", number: "07" },
 ]
 
 export function Navbar() {
@@ -20,16 +19,17 @@ export function Navbar() {
   const router = useRouter()
   const pathname = usePathname()
 
+  // Reading progress: a hairline that fills as the page is read.
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.3 })
+
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
+    const handleScroll = () => setIsScrolled(window.scrollY > 24)
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Mobile menu: lock background scroll and close on Escape.
   useEffect(() => {
     if (!isMenuOpen) return
     const previousOverflow = document.body.style.overflow
@@ -44,98 +44,78 @@ export function Navbar() {
     }
   }, [isMenuOpen])
 
-  const handleNavigation = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+  const navigate = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault()
     setIsMenuOpen(false)
-    if (href === "#contact") {
-      window.dispatchEvent(new Event("portfolio:open-contact"))
+    if (pathname !== "/") {
+      router.push("/" + href)
       return
     }
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" })
+    history.replaceState(null, "", href)
+  }
 
-    if (href.startsWith("#")) {
-      if (pathname === "/") {
-        const element = document.querySelector(href)
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" })
-        }
-      } else {
-        router.push("/" + href)
-      }
-    } else {
-      router.push(href)
-    }
+  const openContact = () => {
+    setIsMenuOpen(false)
+    window.dispatchEvent(new Event("portfolio:open-contact"))
   }
 
   return (
     <>
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? "bg-background/80 backdrop-blur-md border-b border-border" : ""
-          }`}
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-signal focus:px-4 focus:py-2 focus:text-ink">
+        Skip to content
+      </a>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${isScrolled ? "border-b border-rule bg-ink/85 backdrop-blur-md" : "border-b border-transparent"}`}
       >
-        <nav className="flex items-center justify-between px-6 py-4 my-0 md:px-12 md:py-5">
-          {/* Logo */}
+        <motion.div aria-hidden="true" className="absolute inset-x-0 top-0 h-px origin-left bg-signal" style={{ scaleX: progress }} />
+        <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-6">
           <a
             href="#"
-            onClick={(e) => {
-              e.preventDefault()
+            onClick={(event) => {
+              event.preventDefault()
               window.scrollTo({ top: 0, behavior: "smooth" })
             }}
-            className="group flex items-center gap-2"
+            className="flex min-h-11 items-center gap-2.5 whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em] text-paper"
           >
-            <span className="font-mono text-xs tracking-widest text-muted-foreground">PORTFOLIO</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-accent group-hover:scale-150 transition-transform duration-300" />
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal" />
+            Shriprasad Patil
           </a>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden lg:flex items-center gap-5 xl:gap-7">
-            {navLinks.map((link, index) => (
-              <li key={link.label}>
+          <ul className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) => (
+              <li key={link.href}>
                 <a
                   href={link.href}
-                  onClick={(event) => handleNavigation(event, link.href)}
-                  className="group relative inline-block py-2 font-mono text-xs tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-300"
+                  onClick={(event) => navigate(event, link.href)}
+                  className="inline-flex min-h-11 items-center px-3 font-mono text-xs uppercase tracking-[0.1em] text-paper-muted transition-colors duration-200 hover:text-paper"
                 >
-                  <span className="text-[#86a8ff] mr-1" aria-hidden="true">0{index + 1}</span>
-                  {link.label.toUpperCase()}
-                  <span className="absolute bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-foreground transition-transform duration-300 group-hover:scale-x-100" />
+                  {link.label}
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <VisitorCounter />
-
-            {/* Mobile Menu Button */}
+            <button type="button" onClick={openContact} className="btn btn-ghost hidden sm:inline-flex">
+              Contact
+            </button>
             <button
               type="button"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden relative w-11 h-11 flex flex-col items-center justify-center gap-1.5"
+              onClick={() => setIsMenuOpen((open) => !open)}
+              className="relative flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
             >
-              <motion.span
-                animate={isMenuOpen ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }}
-                className="w-6 h-px bg-foreground origin-center"
-              />
-              <motion.span
-                animate={isMenuOpen ? { opacity: 0, x: -10 } : { opacity: 1, x: 0 }}
-                className="w-6 h-px bg-foreground"
-              />
-              <motion.span
-                animate={isMenuOpen ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }}
-                className="w-6 h-px bg-foreground origin-center"
-              />
+              <motion.span animate={isMenuOpen ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} className="h-px w-6 bg-paper" />
+              <motion.span animate={isMenuOpen ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} className="h-px w-6 bg-paper" />
             </button>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
-      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
@@ -143,25 +123,27 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-lg lg:hidden"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 bg-ink lg:hidden"
           >
-            <nav aria-label="Mobile" className="flex flex-col items-center justify-center h-full gap-6">
+            <nav aria-label="Mobile" className="shell flex h-full flex-col justify-center gap-2 pt-16">
               {navLinks.map((link, index) => (
                 <motion.a
-                  key={link.label}
+                  key={link.href}
                   href={link.href}
-                  initial={{ opacity: 0, y: 16 }}
+                  onClick={(event) => navigate(event, link.href)}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{ delay: index * 0.05, duration: 0.3 }}
-                  onClick={(event) => handleNavigation(event, link.href)}
-                  className="group py-1 text-4xl font-sans tracking-tight text-foreground"
+                  transition={{ delay: index * 0.04, duration: 0.25 }}
+                  className="flex items-baseline gap-4 border-b border-rule py-4 font-display text-4xl text-paper"
                 >
-                  <span className="text-[#86a8ff] font-mono text-sm mr-2" aria-hidden="true">0{index + 1}</span>
+                  <span className="font-mono text-xs text-signal">{link.number}</span>
                   {link.label}
                 </motion.a>
               ))}
+              <button type="button" onClick={openContact} className="btn btn-signal mt-8 self-start">
+                Start a conversation
+              </button>
             </nav>
           </motion.div>
         )}

@@ -89,8 +89,8 @@ export function ContactForm({ variant = "section" }: { variant?: "section" | "mo
                 className="container px-4 md:px-6 mx-auto max-w-2xl"
             >
                 <div className="mb-12 text-center">
-                    <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">06 — CONTACT</p>
-                    <h2 id={variant === "modal" ? "contact-modal-title" : undefined} className="font-sans text-3xl md:text-5xl font-light italic">Let&apos;s Collaborate</h2>
+                    <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground mb-4">09 — CONTACT</p>
+                    <h2 id={variant === "modal" ? "contact-modal-title" : undefined} className="font-display text-4xl md:text-5xl text-paper">Let&apos;s Collaborate</h2>
                     <p className="mt-5 font-mono text-xs leading-6 text-muted-foreground">Use the form below to start a conversation.</p>
                 </div>
 
@@ -103,14 +103,14 @@ export function ContactForm({ variant = "section" }: { variant?: "section" | "mo
                         <label htmlFor="name" className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
                             Name
                         </label>
-                        <Input id="name" name="name" required placeholder="Your Name" className="bg-white/5 border-white/10 text-white placeholder:text-white/30" />
+                        <Input id="name" name="name" required placeholder="Your Name" className="bg-ink border-rule-strong text-paper placeholder:text-paper-faint" />
                     </div>
 
                     <div className="space-y-2">
                         <label htmlFor="email" className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
                             Email
                         </label>
-                        <Input id="email" name="email" type="email" required placeholder="your@email.com" className="bg-white/5 border-white/10 text-white placeholder:text-white/30" />
+                        <Input id="email" name="email" type="email" required placeholder="your@email.com" className="bg-ink border-rule-strong text-paper placeholder:text-paper-faint" />
                     </div>
 
                     <div className="space-y-2">
@@ -122,14 +122,14 @@ export function ContactForm({ variant = "section" }: { variant?: "section" | "mo
                             name="message"
                             required
                             placeholder="Tell me about your project..."
-                            className="min-h-[150px] bg-white/5 border-white/10 text-white placeholder:text-white/30"
+                            className="min-h-[150px] bg-ink border-rule-strong text-paper placeholder:text-paper-faint"
                         />
                     </div>
 
                     <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full h-12 font-mono text-xs tracking-widest uppercase bg-white text-black hover:bg-white/90"
+                        className="w-full h-12 font-mono text-xs tracking-widest uppercase bg-signal text-ink hover:bg-paper"
                     >
                         {isSubmitting ? "Sending..." : "Send Message"}
                     </Button>

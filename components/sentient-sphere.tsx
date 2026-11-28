@@ -92,13 +92,17 @@ function Sphere() {
     varying float vDisplacement;
     
     void main() {
-      float intensity = 0.3 + vDisplacement * 2.0;
-      vec3 color = vec3(intensity);
-      
+      // Warm paper wireframe; peaks of the displacement pick up the signal orange.
+      vec3 paper = vec3(0.929, 0.910, 0.875);
+      vec3 signal = vec3(1.0, 0.416, 0.239);
+      float intensity = 0.55 + vDisplacement * 1.6;
+      float heat = smoothstep(0.12, 0.34, vDisplacement);
+      vec3 color = mix(paper * intensity, signal, heat * 0.75);
+
       float line = smoothstep(0.0, 0.02, abs(fract(vUv.x * 20.0) - 0.5));
       line *= smoothstep(0.0, 0.02, abs(fract(vUv.y * 20.0) - 0.5));
-      
-      gl_FragColor = vec4(color * (1.0 - line * 0.5), 0.6);
+
+      gl_FragColor = vec4(color * (1.0 - line * 0.5), 0.7);
     }
   `
 
@@ -149,7 +153,7 @@ export function SentientSphere() {
 
   return (
     <Canvas
-      camera={{ position: [0, 0, 5], fov: 45 }}
+      camera={{ position: [0, 0, 6.6], fov: 45 }}
       className="w-full my-0 h-full py-0"
       dpr={[1, 1.5]}
       frameloop={prefersReducedMotion ? "demand" : "always"}

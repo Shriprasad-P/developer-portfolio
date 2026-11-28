@@ -3,21 +3,19 @@ import { Hero } from "@/components/hero"
 import { About } from "@/components/about"
 import { TechMarquee } from "@/components/tech-marquee"
 import { Footer } from "@/components/footer"
-import { CustomCursor } from "@/components/custom-cursor"
 import { SmoothScroll } from "@/components/smooth-scroll"
-import { SectionBlend } from "@/components/section-blend"
 import { FeaturedWork } from "@/components/featured-work"
 import { Certifications, OpenSource, Research } from "@/components/evidence-sections"
 import { AILabs } from "@/components/ai-labs"
+import { RevealObserver } from "@/components/reveal-observer"
 
 export default function Home() {
   return (
     <SmoothScroll>
-      <CustomCursor />
+      <RevealObserver />
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
-        <SectionBlend />
         <FeaturedWork />
         <AILabs />
         <OpenSource />
@@ -25,8 +23,8 @@ export default function Home() {
         <Certifications />
         <About />
         <TechMarquee />
-        <Footer />
       </main>
+      <Footer />
     </SmoothScroll>
   )
 }
