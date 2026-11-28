@@ -656,7 +656,8 @@
 /* Slow camera push tied to scroll: --p is the scene's 0→1 progress, written every frame. */
 .scrub-ok .scene-media video,
 .scrub-ok .scene-media img {
-  transform: scale(calc(1.02 + var(--p, 0) * 0.08));
+  /* Native 1080p at 1×, gentle push to 1.04× — keeps upscaling (and softness) to a minimum. */
+  transform: scale(calc(1 + var(--p, 0) * 0.04));
   transform-origin: center;
 }
 
