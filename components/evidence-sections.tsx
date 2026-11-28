@@ -1,5 +1,5 @@
 import { ArrowUpRight, Award, FileText } from "lucide-react"
-import { activeContributions, certifications, collaborativeContribution, mergedContributions, priorContribution, type Contribution } from "@/lib/portfolio-data"
+import { certifications, collaborativeContribution, mergedContributions, type Contribution } from "@/lib/portfolio-data"
 
 function ContributionCard({ contribution }: { contribution: Contribution }) {
   return (
@@ -21,11 +21,8 @@ export function OpenSource() {
         <p className="mt-5 max-w-2xl leading-7 text-white/60">4+ merged upstream contributions across major Python, AI, observability, and developer-tool ecosystems.</p>
       </div>
       <div className="mb-10"><p className="section-kicker text-[#86a8ff]">MERGED UPSTREAM</p><div className="contribution-grid">{mergedContributions.map((contribution) => <ContributionCard key={contribution.url} contribution={contribution} />)}</div></div>
-      <div className="grid gap-5 lg:grid-cols-2">
-        <article className="evidence-card"><p className="section-kicker text-[#86a8ff]">COLLABORATIVE WORK</p><ContributionCard contribution={collaborativeContribution} /></article>
-        <article className="evidence-card"><p className="section-kicker text-[#86a8ff]">CLOSED / PRIOR CONTRIBUTION</p><ContributionCard contribution={priorContribution} /></article>
-      </div>
-      <div className="mt-10"><p className="section-kicker text-[#86a8ff]">ACTIVE CONTRIBUTIONS</p><div className="contribution-grid">{activeContributions.map((contribution) => <ContributionCard key={contribution.url} contribution={contribution} />)}</div></div>
+      {/* Merged work only: open and closed PRs stay in portfolio-data.ts and can be shown again once merged. */}
+      <div><p className="section-kicker text-[#86a8ff]">MERGED COLLABORATIVE WORK</p><div className="contribution-grid"><ContributionCard contribution={collaborativeContribution} /></div></div>
     </section>
   )
 }
