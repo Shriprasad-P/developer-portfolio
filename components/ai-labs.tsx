@@ -23,7 +23,7 @@ export function AILabs() {
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-paper-muted">{aiLab.description}</p>
             </div>
             <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end lg:text-right">
-              <ul className="flex flex-wrap gap-1.5 lg:justify-end">
+              <ul data-stagger className="flex flex-wrap gap-1.5 lg:justify-end">
                 {aiLab.technologies.map((technology) => (
                   <li key={technology} className="chip">
                     {technology}

@@ -5,6 +5,7 @@ import { ArrowDownRight, Github, Linkedin } from "lucide-react"
 import { certifications, mergedContributions, profile, projects } from "@/lib/portfolio-data"
 import { openContactModal } from "@/components/contact-modal"
 import { HeroLoop } from "@/components/hero-loop"
+import { CountUp } from "@/components/count-up"
 
 // Proof first: every figure here is derived from portfolio data, not typed by hand.
 const proof = [
@@ -97,13 +98,18 @@ export function Hero() {
       <div className="border-t border-rule">
         <dl className="shell grid grid-cols-2 lg:grid-cols-4">
           {proof.map((item, index) => (
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.55 + index * 0.08, ease: [0.16, 1, 0.3, 1] }}
               key={item.label}
               className={`py-6 pr-4 ${index % 2 === 1 ? "border-l border-rule pl-4 lg:pl-6" : ""} ${index === 2 ? "border-t border-rule lg:border-l lg:border-t-0 lg:pl-6" : ""} ${index === 3 ? "border-t border-rule lg:border-t-0" : ""}`}
             >
               <dt className="mono-label">{item.label}</dt>
-              <dd className="mt-2 font-display text-4xl leading-none text-paper md:text-5xl">{item.value}</dd>
-            </div>
+              <dd className="mt-2 font-display text-4xl leading-none text-paper md:text-5xl">
+                <CountUp value={item.value} delay={700 + index * 80} />
+              </dd>
+            </motion.div>
           ))}
         </dl>
       </div>

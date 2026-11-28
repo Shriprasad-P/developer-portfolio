@@ -21,7 +21,7 @@ export function FeaturedWork() {
 
         <ol className="border-b border-rule">
           {projects.map((project, index) => (
-            <li key={project.slug} className="reveal group border-t border-rule py-10 md:py-14">
+            <li key={project.slug} className="reveal signal-row group border-t border-rule py-10 md:py-14">
               <article className="grid gap-6 lg:grid-cols-12 lg:gap-10">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-paper-faint lg:col-span-2">
                   <span className="text-signal">P/{String(index + 1).padStart(2, "0")}</span>
@@ -65,7 +65,7 @@ export function FeaturedWork() {
                   </div>
                   <div>
                     <p className="mono-label">Stack</p>
-                    <ul className="mt-2 flex flex-wrap gap-1.5">
+                    <ul data-stagger className="mt-2 flex flex-wrap gap-1.5">
                       {project.technologies.map((technology) => (
                         <li key={technology} className="chip">
                           {technology}

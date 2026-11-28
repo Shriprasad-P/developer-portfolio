@@ -19,16 +19,18 @@ export function Footer() {
   return (
     <footer className="border-t border-rule">
       <div className="shell py-20 md:py-28">
-        <p className="chapter-label">
-          <b>09</b> Contact
-        </p>
-        <h2 className="mt-6 max-w-4xl text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.92] tracking-[-0.035em] text-paper">
-          Let&apos;s build something <em className="text-signal">verifiable.</em>
-        </h2>
-        <p className="mt-6 max-w-xl text-lg text-paper-muted">
-          Have a project, a research question, or an open-source idea? Send a note — it comes straight to me.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-3">
+        <div className="reveal">
+          <p className="chapter-label">
+            <b>09</b> Contact
+          </p>
+          <h2 className="mt-6 max-w-4xl text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.92] tracking-[-0.035em] text-paper">
+            Let&apos;s build something <em className="draw-underline text-signal">verifiable.</em>
+          </h2>
+          <p className="mt-6 max-w-xl text-lg text-paper-muted">
+            Have a project, a research question, or an open-source idea? Send a note — it comes straight to me.
+          </p>
+        </div>
+        <div data-stagger className="mt-10 flex flex-wrap gap-3">
           <button type="button" onClick={openContactModal} className="btn btn-signal">
             Start a conversation <ArrowUpRight size={16} aria-hidden="true" />
           </button>

@@ -14,7 +14,7 @@ export function TechMarquee() {
           </h2>
         </header>
 
-        <dl className="reveal grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+        <dl data-stagger className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
           {technicalStack.map((group) => (
             <div key={group.label} className="bg-ink p-6">
               <dt className="mono-label">{group.label}</dt>

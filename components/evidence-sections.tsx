@@ -36,7 +36,7 @@ function LedgerGroup({ title, items }: { title: string; items: Contribution[] })
   return (
     <div className="reveal">
       <h3 className="mono-label mb-3">{title}</h3>
-      <ul>
+      <ul data-stagger>
         {items.map((contribution) => (
           <LedgerRow key={contribution.url} contribution={contribution} />
         ))}
@@ -87,8 +87,8 @@ export function Research() {
           </h2>
         </header>
 
-        <div className="grid gap-px border border-rule bg-rule lg:grid-cols-[1.25fr_1fr]">
-          <article className="reveal bg-ink p-6 md:p-10">
+        <div data-stagger className="grid gap-px border border-rule bg-rule lg:grid-cols-[1.25fr_1fr]">
+          <article className="bg-ink p-6 md:p-10">
             <span className="status status-merged">Research contribution — ICICTA 2026</span>
             <h3 className="mt-6 text-3xl leading-tight text-paper md:text-4xl">
               ReCoD: A Lightweight Framework for Hallucination Detection in Large Language Models
@@ -98,7 +98,7 @@ export function Research() {
               paper URL are not shown because they were not available for verification in the portfolio source.
             </p>
           </article>
-          <article className="reveal bg-ink p-6 md:p-10">
+          <article className="bg-ink p-6 md:p-10">
             <span className="status status-open">Research in progress</span>
             <h3 className="mt-6 text-3xl leading-tight text-paper">LLM Memory Degradation &amp; Self-Repair in Long-Running Agents</h3>
             <p className="mt-5 leading-relaxed text-paper-muted">
@@ -125,9 +125,9 @@ export function Certifications() {
           </h2>
         </header>
 
-        <div className="grid gap-px border border-rule bg-rule md:grid-cols-2">
+        <div data-stagger className="grid gap-px border border-rule bg-rule md:grid-cols-2">
           {certifications.map((credential) => (
-            <article key={credential.credentialId ?? credential.title} className="reveal flex flex-col bg-ink p-6 md:p-10">
+            <article key={credential.credentialId ?? credential.title} className="flex flex-col bg-ink p-6 md:p-10">
               <p className="mono-label">{credential.issuer}</p>
               <h3 className="mt-3 text-3xl leading-tight text-paper">{credential.title}</h3>
               {(credential.issuedAt || credential.credentialId || credential.recognition) && (

@@ -33,7 +33,7 @@ export function About() {
 
           <div className="reveal lg:col-span-4">
             <p className="mono-label mb-3">Working principles</p>
-            <ol className="border-b border-rule">
+            <ol data-stagger className="border-b border-rule">
               {principles.map((principle, index) => (
                 <li key={principle} className="flex items-baseline gap-4 border-t border-rule py-4">
                   <span className="font-mono text-xs text-signal">{String(index + 1).padStart(2, "0")}</span>

@@ -2,22 +2,32 @@
 
 import { useEffect } from "react"
 
+const TARGETS = ".reveal, .chapter, [data-stagger]"
+
 /**
- * Fades `.reveal` elements in as they enter the viewport.
- * Progressive enhancement: content is fully visible until this runs, and nothing is
- * hidden when the visitor prefers reduced motion.
+ * Drives scroll-in motion for the whole page:
+ * - `.reveal` blocks fade up, `.chapter` rules draw in, `[data-stagger]` lists cascade.
+ * Progressive enhancement: everything is visible until this runs, and nothing is hidden
+ * when the visitor prefers reduced motion.
  */
 export function RevealObserver() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const root = document.documentElement
-    const elements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"))
-    const viewportBottom = window.innerHeight
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(TARGETS))
+
+    // Give each child of a staggered list its position, capped so long lists don't drag.
+    document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((list) => {
+      Array.from(list.children).forEach((child, index) => {
+        ;(child as HTMLElement).style.setProperty("--i", String(Math.min(index, 10)))
+      })
+    })
 
     // Anything already on screen stays visible, so nothing blinks out on load.
+    const viewportBottom = window.innerHeight
     elements.forEach((element) => {
-      if (element.getBoundingClientRect().top < viewportBottom) element.classList.add("is-visible")
+      if (element.getBoundingClientRect().top < viewportBottom * 0.9) element.classList.add("is-visible")
     })
     root.classList.add("js-motion")
 
@@ -30,7 +40,7 @@ export function RevealObserver() {
           }
         })
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.08 },
     )
 
     elements.forEach((element) => {

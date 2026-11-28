@@ -16,6 +16,7 @@ const navLinks = [
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [activeHref, setActiveHref] = useState<string | null>(null)
   const router = useRouter()
   const pathname = usePathname()
 
@@ -28,6 +29,25 @@ export function Navbar() {
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  // Scrollspy: mark the section currently crossing the upper third of the viewport.
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.querySelector<HTMLElement>(link.href))
+      .filter((section): section is HTMLElement => section !== null)
+    if (sections.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveHref(`#${entry.target.id}`)
+        })
+      },
+      { rootMargin: "-30% 0px -65% 0px" },
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -88,9 +108,18 @@ export function Navbar() {
                 <a
                   href={link.href}
                   onClick={(event) => navigate(event, link.href)}
-                  className="inline-flex min-h-11 items-center px-3 font-mono text-xs uppercase tracking-[0.1em] text-paper-muted transition-colors duration-200 hover:text-paper"
+                  aria-current={activeHref === link.href ? "location" : undefined}
+                  className={`relative inline-flex min-h-11 items-center px-3 font-mono text-xs uppercase tracking-[0.1em] transition-colors duration-200 hover:text-paper ${activeHref === link.href ? "text-paper" : "text-paper-muted"}`}
                 >
                   {link.label}
+                  {activeHref === link.href && (
+                    <motion.span
+                      layoutId="nav-active"
+                      aria-hidden="true"
+                      className="absolute inset-x-3 bottom-2 h-px bg-signal"
+                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                    />
+                  )}
                 </a>
               </li>
             ))}
