@@ -1,10 +1,8 @@
 import { ArrowUpRight } from "lucide-react"
 import {
-  activeContributions,
   certifications,
   collaborativeContribution,
   mergedContributions,
-  priorContribution,
   type Contribution,
 } from "@/lib/portfolio-data"
 import { LoopFigure } from "@/components/loop-figure"
@@ -68,15 +66,14 @@ export function OpenSource() {
         <LoopFigure
           base="/media/opensource"
           figure={7}
-          caption="Contributions merging upstream — one still in review"
+          caption="Contributions merging upstream"
           aspect="aspect-video sm:aspect-[21/9]"
           className="reveal mb-14"
         />
 
         <div className="grid gap-12">
           <LedgerGroup title="Merged upstream" items={mergedContributions} />
-          <LedgerGroup title="In review" items={activeContributions} />
-          <LedgerGroup title="Collaborative & prior" items={[collaborativeContribution, priorContribution]} />
+          <LedgerGroup title="Merged collaborative work" items={[collaborativeContribution]} />
         </div>
       </div>
     </section>
