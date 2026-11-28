@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import { aiLab } from "@/lib/portfolio-data"
 import { AgentPipeline } from "@/components/agent-pipeline"
+import { LoopFigure } from "@/components/loop-figure"
 
 export function AILabs() {
   return (
@@ -16,24 +17,28 @@ export function AILabs() {
         </header>
 
         <article className="reveal border border-rule bg-ink-raised">
-          <div className="grid gap-8 p-6 md:p-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-8 p-6 md:p-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
               <p className="mono-label">Experiment · local inference</p>
               <h3 className="mt-3 text-4xl leading-tight text-paper md:text-5xl">{aiLab.title}</h3>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-paper-muted">{aiLab.description}</p>
-            </div>
-            <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end lg:text-right">
-              <ul data-stagger className="flex flex-wrap gap-1.5 lg:justify-end">
+              <p className="mt-4 text-lg leading-relaxed text-paper-muted">{aiLab.description}</p>
+              <ul data-stagger className="mt-6 flex flex-wrap gap-1.5">
                 {aiLab.technologies.map((technology) => (
                   <li key={technology} className="chip">
                     {technology}
                   </li>
                 ))}
               </ul>
-              <a className="text-link" href={aiLab.github} target="_blank" rel="noreferrer">
+              <a className="text-link mt-3" href={aiLab.github} target="_blank" rel="noreferrer">
                 View source <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
+            <LoopFigure
+              base="/media/labs"
+              figure={6}
+              caption="Critic marks flaws; repair resolves them"
+              className="lg:col-span-7"
+            />
           </div>
 
           <div className="border-t border-rule p-6 md:p-10">

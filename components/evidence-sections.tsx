@@ -7,6 +7,7 @@ import {
   priorContribution,
   type Contribution,
 } from "@/lib/portfolio-data"
+import { LoopFigure } from "@/components/loop-figure"
 
 const statusStyle: Record<Contribution["status"], { className: string; label: string }> = {
   Merged: { className: "status-merged", label: "Merged" },
@@ -64,6 +65,14 @@ export function OpenSource() {
           </div>
         </header>
 
+        <LoopFigure
+          base="/media/opensource"
+          figure={7}
+          caption="Contributions merging upstream — one still in review"
+          aspect="aspect-video sm:aspect-[21/9]"
+          className="reveal mb-14"
+        />
+
         <div className="grid gap-12">
           <LedgerGroup title="Merged upstream" items={mergedContributions} />
           <LedgerGroup title="In review" items={activeContributions} />
@@ -89,6 +98,7 @@ export function Research() {
 
         <div data-stagger className="grid gap-px border border-rule bg-rule lg:grid-cols-[1.25fr_1fr]">
           <article className="bg-ink p-6 md:p-10">
+            <LoopFigure base="/media/research" figure={8} caption="Flagging the outlier output" className="mb-8" />
             <span className="status status-merged">Research contribution — ICICTA 2026</span>
             <h3 className="mt-6 text-3xl leading-tight text-paper md:text-4xl">
               ReCoD: A Lightweight Framework for Hallucination Detection in Large Language Models

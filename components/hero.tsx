@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { ArrowDownRight, Github, Linkedin } from "lucide-react"
 import { certifications, mergedContributions, profile, projects } from "@/lib/portfolio-data"
 import { openContactModal } from "@/components/contact-modal"
-import { HeroLoop } from "@/components/hero-loop"
+import { LoopVideo } from "@/components/loop-video"
 import { CountUp } from "@/components/count-up"
 
 // Proof first: every figure here is derived from portfolio data, not typed by hand.
@@ -80,7 +80,7 @@ export function Hero() {
         >
           <div className="relative aspect-square w-full overflow-hidden border border-rule bg-ink">
             <div className="absolute inset-0">
-              <HeroLoop />
+              <LoopVideo base="/hero-loop" eager />
             </div>
             {/* Corner registration marks, like a figure plate — drawn above the video. */}
             <span aria-hidden="true" className="absolute left-3 top-3 h-3 w-3 border-l border-t border-rule-strong" />

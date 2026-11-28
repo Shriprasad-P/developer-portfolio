@@ -11,6 +11,8 @@ export type Project = {
   image: string
   imageAlt: string
   featured: boolean
+  /** Looping figure clip under /public/media and what it illustrates. */
+  media?: { base: string; caption: string }
 }
 
 export type Certification = {
@@ -56,6 +58,7 @@ export const projects: Project[] = [
     image: "/abstract-memory-storage-visualization.jpg",
     imageAlt: "Abstract layered visualization representing a research evidence system",
     featured: true,
+    media: { base: "/media/paperlens", caption: "Claims traced to their evidence" },
   },
   {
     slug: "agentdock",
@@ -74,6 +77,7 @@ export const projects: Project[] = [
     image: "/futuristic-data-dashboard-dark-minimal.jpg",
     imageAlt: "Abstract dark data dashboard visual representing a coding-agent control plane",
     featured: true,
+    media: { base: "/media/agentdock", caption: "Sandboxed runs, approval-gated output" },
   },
   {
     slug: "lexiassist",
@@ -90,6 +94,7 @@ export const projects: Project[] = [
     image: "/sound-wave-visualization-dark-theme.jpg",
     imageAlt: "Abstract sound-wave visualization representing accessible text-to-speech",
     featured: true,
+    media: { base: "/media/lexiassist", caption: "Dense text, made readable and spoken" },
   },
   {
     slug: "deepvisionsuit",
@@ -106,6 +111,7 @@ export const projects: Project[] = [
     image: "/abstract-neural-network-visualization-dark-theme.jpg",
     imageAlt: "Abstract neural-network visualization representing explainable computer vision",
     featured: true,
+    media: { base: "/media/deepvision", caption: "Where the model is looking" },
   },
 ]
 
