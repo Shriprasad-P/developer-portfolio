@@ -5,7 +5,6 @@ import {
   mergedContributions,
   type Contribution,
 } from "@/lib/portfolio-data"
-import { LoopFigure } from "@/components/loop-figure"
 
 const statusStyle: Record<Contribution["status"], { className: string; label: string }> = {
   Merged: { className: "status-merged", label: "Merged" },
@@ -63,13 +62,6 @@ export function OpenSource() {
           </div>
         </header>
 
-        <LoopFigure
-          base="/media/opensource"
-          figure={7}
-          caption="Contributions merging upstream"
-          aspect="aspect-video sm:aspect-[21/9]"
-          className="reveal mb-14"
-        />
 
         <div className="grid gap-12">
           <LedgerGroup title="Merged upstream" items={mergedContributions} />
