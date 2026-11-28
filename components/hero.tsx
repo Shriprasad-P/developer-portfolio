@@ -1,15 +1,10 @@
 "use client"
 
-import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
 import { ArrowDownRight, Github, Linkedin } from "lucide-react"
 import { certifications, mergedContributions, profile, projects } from "@/lib/portfolio-data"
 import { openContactModal } from "@/components/contact-modal"
-
-const SentientSphere = dynamic(() => import("./sentient-sphere").then((module) => module.SentientSphere), {
-  ssr: false,
-  loading: () => <div className="h-full w-full" aria-hidden="true" />,
-})
+import { HeroLoop } from "@/components/hero-loop"
 
 // Proof first: every figure here is derived from portfolio data, not typed by hand.
 const proof = [
@@ -82,19 +77,19 @@ export function Hero() {
           transition={{ duration: 1.2, delay: 0.3 }}
           className="relative lg:col-span-5"
         >
-          <div className="relative aspect-square w-full border border-rule bg-ink-raised">
-            {/* Corner registration marks, like a figure plate. */}
+          <div className="relative aspect-square w-full overflow-hidden border border-rule bg-ink">
+            <div className="absolute inset-0">
+              <HeroLoop />
+            </div>
+            {/* Corner registration marks, like a figure plate — drawn above the video. */}
             <span aria-hidden="true" className="absolute left-3 top-3 h-3 w-3 border-l border-t border-rule-strong" />
             <span aria-hidden="true" className="absolute right-3 top-3 h-3 w-3 border-r border-t border-rule-strong" />
             <span aria-hidden="true" className="absolute bottom-3 left-3 h-3 w-3 border-b border-l border-rule-strong" />
             <span aria-hidden="true" className="absolute bottom-3 right-3 h-3 w-3 border-b border-r border-rule-strong" />
-            <div className="absolute inset-0" aria-hidden="true">
-              <SentientSphere />
-            </div>
           </div>
           <figcaption className="mt-3 flex justify-between gap-4 font-mono text-xs uppercase tracking-[0.1em] text-paper-faint">
-            <span>Fig. 01 — Sentient sphere</span>
-            <span>Live WebGL</span>
+            <span>Fig. 01 — Verified signal</span>
+            <span>Loop · 6.4s</span>
           </figcaption>
         </motion.figure>
       </div>
