@@ -124,6 +124,25 @@ export const projects: Project[] = [
     video: { src: "/demos/smart-search-vlm.mp4", srcSmall: "/demos/smart-search-vlm-720.mp4", poster: "/demos/smart-search-vlm.webp", captions: "/demos/smart-search-vlm.vtt", length: "43 seconds" },
     featured: true,
   },
+  {
+    slug: "interviewgenie",
+    title: "InterviewGenie",
+    eyebrow: "AI Voice Interview Practice",
+    description: "Practice a job interview out loud with an AI interviewer, then get a scored report that shows what to improve.",
+    problem: "Reading sample questions does not prepare you to answer out loud, and it is hard to judge your own answers.",
+    engineering: [
+      "Runs spoken interviews through ElevenLabs voice agents, using signed URLs so the API key stays on the server.",
+      "Uses Gemini to write questions for the chosen role, level, and topics, and to score the transcript across five skills.",
+      "Marks skills that score below 70, suggests study resources for them, and exports the report as a PDF.",
+    ],
+    reliability: "If Gemini fails or is too slow, the app returns a basic backup report and labels it as one. The demo video uses real app screens with sample interview data.",
+    technologies: ["Next.js", "TypeScript", "ElevenLabs", "Gemini", "Firebase", "Clerk", "Tailwind CSS"],
+    github: "https://github.com/Shriprasad-P/ai_mock_interview",
+    image: "/demos/interviewgenie.webp",
+    imageAlt: "Interview feedback report with an overall score and a score for each skill",
+    video: { src: "/demos/interviewgenie.mp4", srcSmall: "/demos/interviewgenie-720.mp4", poster: "/demos/interviewgenie.webp", captions: "/demos/interviewgenie.vtt", length: "45 seconds" },
+    featured: true,
+  },
 ]
 
 export const mergedContributions: Contribution[] = [

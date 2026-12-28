@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.900
+InterviewGenie lets you practice a job interview out loud, and shows you how to improve.
+
+00:00:06.000 --> 00:00:10.000
+Start a custom interview and tell it the role, the level, and the topics.
+
+00:00:10.100 --> 00:00:12.800
+Then it asks each question out loud.
+
+00:00:12.900 --> 00:00:15.800
+How would you speed up a slow database query?
+
+00:00:15.900 --> 00:00:19.000
+When you finish, you get a score for each of five skills.
+
+00:00:19.100 --> 00:00:22.350
+Weak areas are marked and come with study links.
+
+00:00:22.440 --> 00:00:24.800
+The app is built with Next.js.
+
+00:00:24.850 --> 00:00:26.900
+ElevenLabs runs the voice call.
+
+00:00:26.980 --> 00:00:32.100
+Gemini writes the questions and scores the answers, and Firebase saves them.
+
+00:00:32.200 --> 00:00:35.800
+The result: one spoken interview becomes a written report.
+
+00:00:35.920 --> 00:00:40.500
+It scores five skills and adds study links for any skill below 70.
+
+00:00:40.600 --> 00:00:45.000
+InterviewGenie. Practice out loud, before it counts.
