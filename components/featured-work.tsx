@@ -12,23 +12,48 @@ export function FeaturedWork() {
             <h2 id="work-title" className="section-title">Featured <em>Work</em></h2>
           </div>
           <p className="max-w-md font-mono text-xs leading-6 text-white/50">
-            Four systems built around grounded AI, controlled execution, accessible interfaces, and explainable models.
+            Work built around grounded AI, controlled execution, accessible interfaces, and explainable models.
           </p>
         </div>
 
         <div className="grid gap-7">
           {projects.map((project, index) => (
             <article key={project.slug} className="project-card group grid overflow-hidden border border-white/10 bg-white/[0.025] lg:grid-cols-[0.92fr_1.08fr]">
-              <div className="relative min-h-64 overflow-hidden border-b border-white/10 lg:min-h-full lg:border-b-0 lg:border-r">
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  fill
-                  sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover opacity-70 saturate-50 transition duration-700 group-hover:scale-105 group-hover:opacity-95"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <span className="absolute bottom-5 left-5 font-mono text-xs tracking-[0.24em] text-white/75">PROJECT 0{index + 1}</span>
+              <div className={`relative overflow-hidden border-b border-white/10 lg:min-h-full lg:border-b-0 lg:border-r ${project.video ? "" : "min-h-64"}`}>
+                {project.video ? (
+                  <div className="flex h-full flex-col justify-center bg-black">
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      width={1920}
+                      height={1080}
+                      poster={project.video.poster}
+                      aria-label={`${project.title} demo video`}
+                      className="aspect-video w-full"
+                    >
+                      <source src={project.video.src} type="video/mp4" />
+                      <track src={project.video.captions} kind="captions" srcLang="en" label="English" />
+                      Your browser cannot play this video. <a href={project.video.src}>Download it instead.</a>
+                    </video>
+                    <p className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-5 py-4 font-mono text-xs text-white/75">
+                      <span className="whitespace-nowrap tracking-[0.24em]">PROJECT 0{index + 1}</span>
+                      <span className="whitespace-nowrap">Demo, {project.video.length}</span>
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fill
+                      sizes="(min-width: 1024px) 42vw, 100vw"
+                      className="object-cover opacity-70 saturate-50 transition duration-700 group-hover:scale-105 group-hover:opacity-95"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                    <span className="absolute bottom-5 left-5 font-mono text-xs tracking-[0.24em] text-white/75">PROJECT 0{index + 1}</span>
+                  </>
+                )}
               </div>
 
               <div className="p-6 sm:p-8 md:p-10">
@@ -66,7 +91,7 @@ export function FeaturedWork() {
                 </details>
 
                 <a href={project.github} target="_blank" rel="noreferrer" className="project-link mt-8" aria-label={`View ${project.title} on GitHub`}>
-                  <Github aria-hidden="true" size={17} /> View source <ArrowUpRight aria-hidden="true" size={17} />
+                  <Github aria-hidden="true" size={17} /> {project.github.includes("/pull/") ? "View pull request" : "View source"} <ArrowUpRight aria-hidden="true" size={17} />
                 </a>
               </div>
             </article>

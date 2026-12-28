@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.260
+This is CodeForge AI, a coding agent that can't publish without your approval.
+
+00:00:05.510 --> 00:00:07.760
+You describe a task in plain English.
+
+00:00:08.014 --> 00:00:14.054
+The agent edits the code and runs the tests inside a Docker sandbox, with the network turned off.
+
+00:00:14.305 --> 00:00:17.185
+Then it stops, and shows you every line it changed.
+
+00:00:17.433 --> 00:00:20.583
+Only when you approve does it create the branch and the commit.
+
+00:00:20.830 --> 00:00:28.940
+The front end is Next.js. The API is FastAPI, with Postgres and Redis. A separate worker runs the agent.
+
+00:00:29.185 --> 00:00:39.025
+The result: nothing ships without review. 172 of 173 tests pass, including a full run from task to commit.
+
+00:00:39.272 --> 00:00:43.852
+CodeForge AI. The AI writes the code. You decide if it ships.
+

@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.540
+DeepVision Suite is an image classifier that shows you what it looked at.
+
+00:00:04.787 --> 00:00:06.857
+Upload a photo, and run the model.
+
+00:00:07.110 --> 00:00:13.740
+It scores the photo against 200 classes. This one is espresso, at 98.9%.
+
+00:00:13.987 --> 00:00:18.157
+Press explain, and it builds a heat map of the areas linked to that answer.
+
+00:00:18.403 --> 00:00:20.193
+Here, it focused on the cup.
+
+00:00:20.438 --> 00:00:31.068
+The network was trained from scratch in PyTorch. Every model file is verified before it loads. A FastAPI service sends the results to a Next.js app.
+
+00:00:31.321 --> 00:00:38.351
+The result: 77% top-5 accuracy, measured on 10,000 images that were kept out of training.
+
+00:00:38.602 --> 00:00:41.382
+DeepVision Suite. See what the model sees.
+

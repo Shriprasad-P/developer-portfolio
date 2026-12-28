@@ -1,3 +1,10 @@
+export type ProjectVideo = {
+  src: string
+  poster: string
+  captions: string
+  length: string
+}
+
 export type Project = {
   slug: string
   title: string
@@ -10,6 +17,7 @@ export type Project = {
   github: string
   image: string
   imageAlt: string
+  video?: ProjectVideo
   featured: boolean
 }
 
@@ -55,11 +63,12 @@ export const projects: Project[] = [
     github: "https://github.com/Shriprasad-P/Paper-Lens",
     image: "/abstract-memory-storage-visualization.jpg",
     imageAlt: "Abstract layered visualization representing a research evidence system",
+    video: { src: "/demos/paperlens.mp4", poster: "/demos/paperlens.jpg", captions: "/demos/paperlens.vtt", length: "30 seconds" },
     featured: true,
   },
   {
     slug: "agentdock",
-    title: "AgentDock",
+    title: "CodeForge-AI (AgentDock)",
     eyebrow: "Secure AI Coding Agent Platform",
     description: "A secure coding-agent platform where AI agents work inside isolated sandboxes, validate changes, and open approval-gated GitHub pull requests.",
     problem: "AI coding workflows need a controlled path from repository access through edits, validation, and human-approved publication.",
@@ -73,6 +82,7 @@ export const projects: Project[] = [
     github: "https://github.com/Shriprasad-P/CodeForge-AI",
     image: "/futuristic-data-dashboard-dark-minimal.jpg",
     imageAlt: "Abstract dark data dashboard visual representing a coding-agent control plane",
+    video: { src: "/demos/agentdock.mp4", poster: "/demos/agentdock.jpg", captions: "/demos/agentdock.vtt", length: "45 seconds" },
     featured: true,
   },
   {
@@ -105,6 +115,26 @@ export const projects: Project[] = [
     github: "https://github.com/Shriprasad-P/DeepVisionSuit",
     image: "/abstract-neural-network-visualization-dark-theme.jpg",
     imageAlt: "Abstract neural-network visualization representing explainable computer vision",
+    video: { src: "/demos/deepvision-suite.mp4", poster: "/demos/deepvision-suite.jpg", captions: "/demos/deepvision-suite.vtt", length: "43 seconds" },
+    featured: true,
+  },
+  {
+    slug: "smart-search-vlm",
+    title: "Smart-Search-VLM",
+    eyebrow: "Open-Source Contribution",
+    description: "Document search for an open-source Mac app, created by githubbermoon, that searches the files on your own computer.",
+    problem: "The app could search images and media, but not the documents stored beside them.",
+    engineering: [
+      "Reads ten document formats, including PDF, DOCX, PPTX, XLSX, and HTML, and splits each file by page, slide, or sheet.",
+      "Stores the passages in the app's existing SQLite and LanceDB search, so a result points to the exact page.",
+      "Adds six tests; all 76 tests in the project suite pass.",
+    ],
+    reliability: "The pull request is open and under review. Scanned PDFs without selectable text are not supported yet.",
+    technologies: ["Python", "SQLite", "LanceDB", "pypdf", "SwiftUI", "macOS"],
+    github: "https://github.com/githubbermoon/smart-search-vlm/pull/3",
+    image: "/demos/smart-search-vlm.jpg",
+    imageAlt: "Search result showing the matching page of a PDF",
+    video: { src: "/demos/smart-search-vlm.mp4", poster: "/demos/smart-search-vlm.jpg", captions: "/demos/smart-search-vlm.vtt", length: "43 seconds" },
     featured: true,
   },
 ]
