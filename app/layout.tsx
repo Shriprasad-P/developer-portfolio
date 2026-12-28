@@ -56,7 +56,7 @@ export default function RootLayout({
       { "@type": "WebSite", name: "Shriprasad Patil", url: "https://shriprasadpatil.dev" },
       ...projects.map((project) => ({ "@type": "SoftwareSourceCode", name: project.title, description: project.description, codeRepository: project.github.replace(/\/pull\/\d+$/, "") })),
       { "@type": "EducationalOccupationalCredential", name: "Microsoft Certified: Azure AI Fundamentals", credentialCategory: "AI-900", recognizedBy: { "@type": "Organization", name: "Microsoft" }, dateCreated: "2026-02-14", identifier: "c3DQ-uScT" },
-      { "@type": "CreativeWork", name: "MCP 1st Birthday Hackathon — Contributor", url: profile.huggingFace, contributor: { "@type": "Person", name: "Shriprasad Patil" } },
+      { "@type": "CreativeWork", name: "GitNexus, MCP 1st Birthday Hackathon", url: "https://huggingface.co/spaces/MCP-1st-Birthday/GitNexus", contributor: { "@type": "Person", name: "Shriprasad Patil" } },
     ],
   }
 

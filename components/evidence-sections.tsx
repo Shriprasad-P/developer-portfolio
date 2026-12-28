@@ -1,5 +1,5 @@
 import { ArrowUpRight, Award, FileText } from "lucide-react"
-import { certifications, collaborativeContribution, mergedContributions, type Contribution } from "@/lib/portfolio-data"
+import { certifications, collaborativeContribution, memoryResearch, mergedContributions, recodResearch, type Contribution } from "@/lib/portfolio-data"
 
 function ContributionCard({ contribution }: { contribution: Contribution }) {
   return (
@@ -27,6 +27,17 @@ export function OpenSource() {
   )
 }
 
+function CaseStudy({ sections }: { sections: { heading: string; text: string }[] }) {
+  return (
+    <details className="case-study mt-7 border-t border-white/10 pt-5">
+      <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.16em] text-white/75 transition hover:text-white">Read case study</summary>
+      <div className="case-study-body mt-6 grid gap-6 text-sm leading-6 text-white/60">
+        {sections.map((section) => <div key={section.heading}><h4>{section.heading}</h4><p>{section.text}</p></div>)}
+      </div>
+    </details>
+  )
+}
+
 export function Research() {
   return (
     <section id="research" aria-labelledby="research-title" className="content-section border-t border-white/10">
@@ -34,17 +45,22 @@ export function Research() {
         <p className="section-kicker">04 — INQUIRY</p>
         <h2 id="research-title" className="section-title">Research & <em>Publications</em></h2>
       </div>
-      <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
+      <div className="grid items-start gap-5 lg:grid-cols-[1.2fr_.8fr]">
         <article className="evidence-card">
-          <div className="flex flex-wrap items-start justify-between gap-4"><FileText className="text-[#86a8ff]" aria-hidden="true" /><span className="status-chip">Research Contribution — ICICTA 2026</span></div>
-          <h3 className="mt-7 max-w-3xl text-2xl font-light leading-tight md:text-3xl">ReCoD: A Lightweight Framework for Hallucination Detection in Large Language Models</h3>
-          <p className="mt-5 max-w-2xl leading-7 text-white/60">Venue recorded in the available project brief: ICICTA 2026. Publication acceptance, authors, DOI, proceedings, and paper URL are not shown because they were not available for verification in the portfolio source.</p>
+          <div className="flex flex-wrap items-start justify-between gap-4"><FileText className="text-[#86a8ff]" aria-hidden="true" /><span className="status-chip">{recodResearch.status}</span></div>
+          <h3 className="mt-7 max-w-3xl text-2xl font-light leading-tight md:text-3xl">{recodResearch.title}</h3>
+          <p className="mt-4 text-sm text-white/55">{recodResearch.credit}</p>
+          <p className="mt-5 max-w-2xl leading-7 text-white/60">{recodResearch.summary}</p>
+          <div className="mt-6 flex flex-wrap gap-2">{recodResearch.technologies.map((technology) => <span className="tech-chip" key={technology}>{technology}</span>)}</div>
+          <CaseStudy sections={recodResearch.sections} />
         </article>
         <article className="evidence-card">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#86a8ff]">Research & experiments</p>
-          <h3 className="mt-5 text-2xl font-light leading-tight">LLM Memory Degradation & Self-Repair in Long-Running Agents</h3>
-          <p className="mt-5 leading-7 text-white/60">Experimental research into diagnosing memory degradation in long-running LLM agents and evaluating evidence-grounded repair strategies with independent verification.</p>
-          <span className="status-chip mt-7">Research in Progress</span>
+          <h3 className="mt-5 text-2xl font-light leading-tight">{memoryResearch.title}</h3>
+          <p className="mt-5 leading-7 text-white/60">{memoryResearch.summary}</p>
+          <div className="mt-6 flex flex-wrap gap-2">{memoryResearch.technologies.map((technology) => <span className="tech-chip" key={technology}>{technology}</span>)}</div>
+          <CaseStudy sections={memoryResearch.sections} />
+          <span className="status-chip mt-7">{memoryResearch.status}</span>
         </article>
       </div>
     </section>
@@ -70,7 +86,10 @@ export function Certifications() {
               {credential.recognition && <div className="flex justify-between gap-4"><dt>Recognition</dt><dd className="text-right text-white/80">{credential.recognition}</dd></div>}
             </dl>}
             <div className="mt-7 flex flex-wrap gap-2">{credential.skills.map((skill) => <span className="tech-chip" key={skill}>{skill}</span>)}</div>
-            {credential.verificationUrl && <a className="project-link mt-7" href={credential.verificationUrl} target="_blank" rel="noreferrer">View profile <ArrowUpRight size={17} aria-hidden="true" /></a>}
+            {(credential.verificationUrl || credential.certificateUrl) && <div className="mt-7 flex flex-wrap gap-x-7 gap-y-4">
+              {credential.verificationUrl && <a className="project-link" href={credential.verificationUrl} target="_blank" rel="noreferrer">View project <ArrowUpRight size={17} aria-hidden="true" /></a>}
+              {credential.certificateUrl && <a className="project-link" href={credential.certificateUrl} target="_blank" rel="noreferrer">View certificate <ArrowUpRight size={17} aria-hidden="true" /></a>}
+            </div>}
           </article>
         ))}
       </div>

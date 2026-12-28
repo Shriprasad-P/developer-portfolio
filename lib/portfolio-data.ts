@@ -30,6 +30,7 @@ export type Certification = {
   credentialId?: string
   recognition?: string
   verificationUrl?: string
+  certificateUrl?: string
   skills: string[]
 }
 
@@ -163,6 +164,36 @@ export const aiLab = {
   github: "https://github.com/Shriprasad-P/FeedbackDrivenImagePipeline",
 }
 
+export const recodResearch = {
+  title: "ReCoD: A Lightweight Framework for Hallucination Detection in Large Language Models",
+  summary: "Language models can give false answers that sound correct. ReCoD (Retrieval-Confidence Detector) checks how unsure a model seems, and looks up outside facts only when that doubt is high.",
+  credit: "Shriprasad R Patil, first author",
+  status: "Presented Research",
+  technologies: ["Llama 2 7B", "GPT-2 Small", "BM25", "Knowledge Graph", "HaluEval"],
+  sections: [
+    { heading: "Problem", text: "Checking every answer against outside sources is slow and costly. Relying only on a model's own confidence is fast, but models can be confidently wrong." },
+    { heading: "Approach", text: "A small critic model based on GPT-2 Small reads signals such as token probability, entropy, and agreement between repeated answers, then produces an uncertainty score." },
+    { heading: "Retrieval only when needed", text: "If the score passes a threshold, BM25 searches a compact knowledge graph of 10,000 facts and keeps up to three pieces of evidence. Each one supports, contradicts, or is neutral to the answer." },
+    { heading: "Decision", text: "A small neural network combines the uncertainty score with the evidence and labels the answer as hallucinated or not." },
+    { heading: "Evaluation", text: "The design was studied on Llama 2 7B answers with a dataset built from HaluEval, against two baselines: token probability alone, and retrieval for every answer." },
+    { heading: "Limits", text: "The study covers one main model and one dataset, so it still needs testing on other models and topics." },
+  ],
+}
+
+export const memoryResearch = {
+  title: "Testing Memory Repair in LLM Agents",
+  summary: "When an AI agent fails a test, the model is not always the reason. This research studies a system that repairs damaged agent memory, and asks whether its own tests could accept a perfect answer.",
+  status: "Research in Progress",
+  technologies: ["Python", "LLM Evaluation", "Agent Memory", "Qwen2.5-7B", "MLX", "LongMemEval"],
+  sections: [
+    { heading: "Problem", text: "Long-running agents save notes, and those notes can become outdated, contradictory, or incomplete. Two pilot studies of 72 cases each failed, which made the model look at fault." },
+    { heading: "Method", text: "A perfect repair was written for every case and sent through the same pipeline, with no model involved. If a perfect answer fails, the test is broken." },
+    { heading: "Findings", text: "In one pilot, the token limit was too short for many perfect repairs. In the other, a single parser rule rejected 45 of 72. In many cases, the prompt also left out text the model needed." },
+    { heading: "After the fixes", text: "With the rule, limit, and prompt corrected, the same model went from 0 to 7 correct repairs on 72 new cases. Most repairs still failed: in some cases the needed text was still missing, and in others the model chose the wrong fix." },
+    { heading: "Takeaway", text: "Before blaming a model, check that a perfect answer can pass the test and that the model can see what it needs." },
+  ],
+}
+
 export const certifications: Certification[] = [
   {
     title: "Microsoft Certified: Azure AI Fundamentals",
@@ -174,8 +205,9 @@ export const certifications: Certification[] = [
   {
     title: "MCP 1st Birthday Hackathon — Contributor",
     issuer: "Hugging Face / MCP-1st-Birthday",
-    recognition: "Contributor recognition",
-    verificationUrl: "https://huggingface.co/Shriprasad-P",
+    recognition: "GitNexus, team project",
+    verificationUrl: "https://huggingface.co/spaces/MCP-1st-Birthday/GitNexus",
+    certificateUrl: "https://huggingface.co/datasets/ysharma/mcp-birthday-hackathon-certificates/viewer/default/train?row=138",
     skills: ["Model Context Protocol", "Hugging Face Spaces", "MLOps", "Open Source"],
   },
 ]
