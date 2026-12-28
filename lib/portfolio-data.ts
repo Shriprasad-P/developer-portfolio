@@ -86,22 +86,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "lexiassist",
-    title: "LexiAssist",
-    eyebrow: "AI Accessibility Platform",
-    description: "An accessibility-focused AI system that transforms documents and visual content into more understandable formats through OCR, simplification, and speech.",
-    problem: "Reading-heavy content is often inaccessible to people with dyslexia, learning differences, visual strain, or low reading confidence.",
-    engineering: [
-      "Processes images and PDFs through preprocessing, OCR, text cleaning, simplification, and voice generation.",
-      "Offers adjustable reading settings, dyslexia-friendly presentation, high contrast, voice tones, and local session history.",
-    ],
-    technologies: ["Python", "Gradio", "Gemini", "FLAN-T5", "ElevenLabs", "OCR"],
-    github: "https://github.com/Shriprasad-P/LexiAssist",
-    image: "/sound-wave-visualization-dark-theme.jpg",
-    imageAlt: "Abstract sound-wave visualization representing accessible text-to-speech",
-    featured: true,
-  },
-  {
     slug: "deepvisionsuit",
     title: "DeepVision Suite",
     eyebrow: "Computer Vision & Explainable AI",

@@ -12,7 +12,7 @@ export function FeaturedWork() {
             <h2 id="work-title" className="section-title">Featured <em>Work</em></h2>
           </div>
           <p className="max-w-md font-mono text-xs leading-6 text-white/50">
-            Work built around grounded AI, controlled execution, accessible interfaces, and explainable models.
+            Work built around grounded AI, controlled execution, and explainable models.
           </p>
         </div>
 
