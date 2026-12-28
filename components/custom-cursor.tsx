@@ -19,14 +19,14 @@ export function CustomCursor() {
 
     const handleHoverStart = (e: MouseEvent) => {
       const target = e.target as HTMLElement
-      if (target.closest("a, button, [data-cursor-hover]")) {
+      if (target.closest("a, button, video, [data-cursor-hover]")) {
         setIsHovering(true)
       }
     }
 
     const handleHoverEnd = (e: MouseEvent) => {
       const target = e.target as HTMLElement
-      if (target.closest("a, button, [data-cursor-hover]")) {
+      if (target.closest("a, button, video, [data-cursor-hover]")) {
         setIsHovering(false)
       }
     }

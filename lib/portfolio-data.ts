@@ -1,5 +1,7 @@
 export type ProjectVideo = {
   src: string
+  /** 720p copy for phones. */
+  srcSmall: string
   poster: string
   captions: string
   length: string
@@ -63,7 +65,7 @@ export const projects: Project[] = [
     github: "https://github.com/Shriprasad-P/Paper-Lens",
     image: "/abstract-memory-storage-visualization.jpg",
     imageAlt: "Abstract layered visualization representing a research evidence system",
-    video: { src: "/demos/paperlens.mp4", poster: "/demos/paperlens.jpg", captions: "/demos/paperlens.vtt", length: "30 seconds" },
+    video: { src: "/demos/paperlens.mp4", srcSmall: "/demos/paperlens-720.mp4", poster: "/demos/paperlens.webp", captions: "/demos/paperlens.vtt", length: "30 seconds" },
     featured: true,
   },
   {
@@ -82,7 +84,7 @@ export const projects: Project[] = [
     github: "https://github.com/Shriprasad-P/CodeForge-AI",
     image: "/futuristic-data-dashboard-dark-minimal.jpg",
     imageAlt: "Abstract dark data dashboard visual representing a coding-agent control plane",
-    video: { src: "/demos/agentdock.mp4", poster: "/demos/agentdock.jpg", captions: "/demos/agentdock.vtt", length: "45 seconds" },
+    video: { src: "/demos/agentdock.mp4", srcSmall: "/demos/agentdock-720.mp4", poster: "/demos/agentdock.webp", captions: "/demos/agentdock.vtt", length: "45 seconds" },
     featured: true,
   },
   {
@@ -99,7 +101,7 @@ export const projects: Project[] = [
     github: "https://github.com/Shriprasad-P/DeepVisionSuit",
     image: "/abstract-neural-network-visualization-dark-theme.jpg",
     imageAlt: "Abstract neural-network visualization representing explainable computer vision",
-    video: { src: "/demos/deepvision-suite.mp4", poster: "/demos/deepvision-suite.jpg", captions: "/demos/deepvision-suite.vtt", length: "43 seconds" },
+    video: { src: "/demos/deepvision-suite.mp4", srcSmall: "/demos/deepvision-suite-720.mp4", poster: "/demos/deepvision-suite.webp", captions: "/demos/deepvision-suite.vtt", length: "43 seconds" },
     featured: true,
   },
   {
@@ -116,9 +118,9 @@ export const projects: Project[] = [
     reliability: "The pull request is open and under review. Scanned PDFs without selectable text are not supported yet.",
     technologies: ["Python", "SQLite", "LanceDB", "pypdf", "SwiftUI", "macOS"],
     github: "https://github.com/githubbermoon/smart-search-vlm/pull/3",
-    image: "/demos/smart-search-vlm.jpg",
+    image: "/demos/smart-search-vlm.webp",
     imageAlt: "Search result showing the matching page of a PDF",
-    video: { src: "/demos/smart-search-vlm.mp4", poster: "/demos/smart-search-vlm.jpg", captions: "/demos/smart-search-vlm.vtt", length: "43 seconds" },
+    video: { src: "/demos/smart-search-vlm.mp4", srcSmall: "/demos/smart-search-vlm-720.mp4", poster: "/demos/smart-search-vlm.webp", captions: "/demos/smart-search-vlm.vtt", length: "43 seconds" },
     featured: true,
   },
 ]

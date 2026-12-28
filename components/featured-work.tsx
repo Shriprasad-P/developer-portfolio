@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { ArrowUpRight, Github } from "lucide-react"
+import { DemoVideo } from "@/components/demo-video"
 import { projects } from "@/lib/portfolio-data"
 
 export function FeaturedWork() {
@@ -22,20 +23,7 @@ export function FeaturedWork() {
               <div className={`relative overflow-hidden border-b border-white/10 lg:min-h-full lg:border-b-0 lg:border-r ${project.video ? "" : "min-h-64"}`}>
                 {project.video ? (
                   <div className="flex h-full flex-col justify-center bg-black">
-                    <video
-                      controls
-                      playsInline
-                      preload="none"
-                      width={1920}
-                      height={1080}
-                      poster={project.video.poster}
-                      aria-label={`${project.title} demo video`}
-                      className="aspect-video w-full"
-                    >
-                      <source src={project.video.src} type="video/mp4" />
-                      <track src={project.video.captions} kind="captions" srcLang="en" label="English" />
-                      Your browser cannot play this video. <a href={project.video.src}>Download it instead.</a>
-                    </video>
+                    <DemoVideo title={project.title} video={project.video} />
                     <p className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-5 py-4 font-mono text-xs text-white/75">
                       <span className="whitespace-nowrap tracking-[0.24em]">PROJECT 0{index + 1}</span>
                       <span className="whitespace-nowrap">Demo, {project.video.length}</span>
