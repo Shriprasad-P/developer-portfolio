@@ -1,5 +1,5 @@
 import { ArrowUpRight, Award, FileText } from "lucide-react"
-import { certifications, collaborativeContribution, memoryResearch, mergedContributions, recodResearch, type Contribution } from "@/lib/portfolio-data"
+import { certifications, collaborativeContribution, memoryResearch, mergedContributions, openTelemetry, recodResearch, type Contribution } from "@/lib/portfolio-data"
 
 function ContributionCard({ contribution }: { contribution: Contribution }) {
   return (
@@ -12,6 +12,25 @@ function ContributionCard({ contribution }: { contribution: Contribution }) {
   )
 }
 
+function OpenTelemetryCard() {
+  return (
+    <article className="contribution-card col-span-full">
+      <div className="flex items-start justify-between gap-3"><h3>{openTelemetry.ecosystem}</h3><span className="status-chip">{openTelemetry.status}</span></div>
+      <p className="mt-3 max-w-2xl text-sm leading-6 text-white/60">{openTelemetry.summary}</p>
+      <ul className="mt-6 grid gap-6 md:grid-cols-3">
+        {openTelemetry.pullRequests.map((pullRequest) => (
+          <li key={pullRequest.url} className="flex flex-col border-t border-white/10 pt-5">
+            <p className="font-mono text-[11px] tracking-[0.14em] text-[#b9caff]">{pullRequest.number}</p>
+            <p className="mt-1 font-mono text-[11px] text-white/55">{pullRequest.repository}</p>
+            <p className="mt-3 text-sm leading-6 text-white/60">{pullRequest.explanation}</p>
+            <a className="mt-auto inline-flex items-center gap-2 pt-5 font-mono text-xs uppercase tracking-[0.12em] text-white/75 hover:text-white" href={pullRequest.url} target="_blank" rel="noreferrer" aria-label={`View OpenTelemetry ${pullRequest.number}`}>View contribution <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </li>
+        ))}
+      </ul>
+    </article>
+  )
+}
+
 export function OpenSource() {
   return (
     <section id="open-source" aria-labelledby="open-source-title" className="content-section">
@@ -20,7 +39,7 @@ export function OpenSource() {
         <h2 id="open-source-title" className="section-title">Open <em>Source</em></h2>
         <p className="mt-5 max-w-2xl leading-7 text-white/60">7+ merged upstream contributions across major Python, AI, observability, and developer-tool ecosystems.</p>
       </div>
-      <div className="mb-10"><p className="section-kicker text-[#86a8ff]">MERGED UPSTREAM</p><div className="contribution-grid">{mergedContributions.map((contribution) => <ContributionCard key={contribution.url} contribution={contribution} />)}</div></div>
+      <div className="mb-10"><p className="section-kicker text-[#86a8ff]">MERGED UPSTREAM</p><div className="contribution-grid"><OpenTelemetryCard />{mergedContributions.map((contribution) => <ContributionCard key={contribution.url} contribution={contribution} />)}</div></div>
       {/* Merged work only: open and closed PRs stay in portfolio-data.ts and can be shown again once merged. */}
       <div><p className="section-kicker text-[#86a8ff]">MERGED COLLABORATIVE WORK</p><div className="contribution-grid"><ContributionCard contribution={collaborativeContribution} /></div></div>
     </section>

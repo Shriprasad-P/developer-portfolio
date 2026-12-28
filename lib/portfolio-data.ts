@@ -145,10 +145,18 @@ export const projects: Project[] = [
   },
 ]
 
+export const openTelemetry = {
+  ecosystem: "OpenTelemetry Python",
+  status: "3 Merged",
+  summary: "OpenTelemetry is an open standard for collecting traces, metrics, and logs from software.",
+  pullRequests: [
+    { number: "PR #5654", repository: "opentelemetry-python", explanation: "Exporters that use gRPC ignore any path in the endpoint address, so a wrong address was easy to miss. The exporter now shows a warning when the address includes a path.", url: "https://github.com/open-telemetry/opentelemetry-python/pull/5654" },
+    { number: "PR #5018", repository: "opentelemetry-python-contrib", explanation: "An ASGI test depended on timing, so it could fail on a slow machine. It now checks directly that the server span ends before the background task starts.", url: "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5018" },
+    { number: "PR #4928", repository: "opentelemetry-python-contrib", explanation: "Botocore tests could fail when an old version of vcrpy ran with a newer aiohttp. Pinning a compatible vcrpy version fixed the test setup.", url: "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4928" },
+  ],
+}
+
 export const mergedContributions: Contribution[] = [
-  { ecosystem: "OpenTelemetry Python", pullRequest: "PR #5654", title: "fix(exporter): warn when OTLP gRPC endpoint includes a path", status: "Merged", url: "https://github.com/open-telemetry/opentelemetry-python/pull/5654" },
-  { ecosystem: "OpenTelemetry Python Contrib", pullRequest: "PR #5018", title: "opentelemetry-instrumentation-asgi: make trailers test deterministic", status: "Merged", url: "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5018" },
-  { ecosystem: "OpenTelemetry Python Contrib", pullRequest: "PR #4928", title: "Pin vcrpy version in botocore test requirements", status: "Merged", url: "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4928" },
   { ecosystem: "pytest", pullRequest: "PR #14845", title: "docs: endorse pytest-skip-slow plugin", status: "Merged", url: "https://github.com/pytest-dev/pytest/pull/14845" },
   { ecosystem: "Hiero Analytics", pullRequest: "PR #351", title: "feat: add fail-fast option to full pipeline run", status: "Merged", url: "https://github.com/hiero-hackers/analytics/pull/351" },
   { ecosystem: "CAMEL-AI", pullRequest: "PR #4265", title: "fix(mcp): preserve multiple tool result content blocks", status: "Merged", url: "https://github.com/camel-ai/camel/pull/4265" },
