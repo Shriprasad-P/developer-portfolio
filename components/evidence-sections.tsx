@@ -18,7 +18,7 @@ export function OpenSource() {
       <div className="section-intro">
         <p className="section-kicker">03 — PRODUCTION ECOSYSTEMS</p>
         <h2 id="open-source-title" className="section-title">Open <em>Source</em></h2>
-        <p className="mt-5 max-w-2xl leading-7 text-white/60">4+ merged upstream contributions across major Python, AI, observability, and developer-tool ecosystems.</p>
+        <p className="mt-5 max-w-2xl leading-7 text-white/60">7+ merged upstream contributions across major Python, AI, observability, and developer-tool ecosystems.</p>
       </div>
       <div className="mb-10"><p className="section-kicker text-[#86a8ff]">MERGED UPSTREAM</p><div className="contribution-grid">{mergedContributions.map((contribution) => <ContributionCard key={contribution.url} contribution={contribution} />)}</div></div>
       {/* Merged work only: open and closed PRs stay in portfolio-data.ts and can be shown again once merged. */}

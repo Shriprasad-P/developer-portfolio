@@ -70,11 +70,11 @@ export function Hero() {
             <br />
             <span className="italic">Software Engineer</span>
           </h2>
-          <p className="mt-5 max-w-md font-mono text-xs leading-6 text-white/65 sm:text-sm">
-            I build agentic systems, AI-powered products, research tools, and production-grade developer infrastructure.
+          <p className="mt-5 ml-auto max-w-md text-balance font-mono text-xs leading-6 text-white/65 sm:text-sm">
+            I build agentic systems, AI&#8209;powered products, research tools, and production&#8209;grade developer infrastructure.
           </p>
-          <p className="mt-3 max-w-lg font-mono text-[11px] leading-5 text-white/40">
-            LLM agents · retrieval systems · computer vision · FastAPI · Next.js · full-stack AI engineering
+          <p className="mt-3 ml-auto max-w-lg text-balance font-mono text-[11px] leading-5 text-white/40">
+            LLM agents&nbsp;· retrieval systems&nbsp;· computer vision&nbsp;· FastAPI&nbsp;· Next.js&nbsp;· full&#8209;stack AI engineering
           </p>
           <div className="mt-7 flex flex-wrap justify-end gap-3">
             <a href="#work" className="hero-action">View work <ArrowDownRight size={16} aria-hidden="true" /></a>
@@ -94,7 +94,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 md:block"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

@@ -146,6 +146,9 @@ export const projects: Project[] = [
 ]
 
 export const mergedContributions: Contribution[] = [
+  { ecosystem: "OpenTelemetry Python", pullRequest: "PR #5654", title: "fix(exporter): warn when OTLP gRPC endpoint includes a path", status: "Merged", url: "https://github.com/open-telemetry/opentelemetry-python/pull/5654" },
+  { ecosystem: "OpenTelemetry Python Contrib", pullRequest: "PR #5018", title: "opentelemetry-instrumentation-asgi: make trailers test deterministic", status: "Merged", url: "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5018" },
+  { ecosystem: "OpenTelemetry Python Contrib", pullRequest: "PR #4928", title: "Pin vcrpy version in botocore test requirements", status: "Merged", url: "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4928" },
   { ecosystem: "pytest", pullRequest: "PR #14845", title: "docs: endorse pytest-skip-slow plugin", status: "Merged", url: "https://github.com/pytest-dev/pytest/pull/14845" },
   { ecosystem: "Hiero Analytics", pullRequest: "PR #351", title: "feat: add fail-fast option to full pipeline run", status: "Merged", url: "https://github.com/hiero-hackers/analytics/pull/351" },
   { ecosystem: "CAMEL-AI", pullRequest: "PR #4265", title: "fix(mcp): preserve multiple tool result content blocks", status: "Merged", url: "https://github.com/camel-ai/camel/pull/4265" },
@@ -156,7 +159,6 @@ export const activeContributions: Contribution[] = [
   { ecosystem: "n8n", pullRequest: "PR #35544", status: "Open", url: "https://github.com/n8n-io/n8n/pull/35544" },
   { ecosystem: "Poetry", pullRequest: "PR #11007", status: "Open", url: "https://github.com/python-poetry/poetry/pull/11007" },
   { ecosystem: "Smart Search VLM", pullRequest: "PR #3", status: "Open", url: "https://github.com/githubbermoon/smart-search-vlm/pull/3" },
-  { ecosystem: "OpenTelemetry Python Contrib", pullRequest: "PR #4928", title: "Fix Botocore test compatibility with newer aiohttp", status: "Open", url: "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4928" },
 ]
 
 export const collaborativeContribution: Contribution = {
