@@ -74,7 +74,7 @@ export function Hero() {
             I build agentic systems, AI&#8209;powered products, research tools, and production&#8209;grade developer infrastructure.
           </p>
           <p className="mt-3 ml-auto max-w-lg text-balance font-mono text-[11px] leading-5 text-white/40">
-            LLM agents&nbsp;· retrieval systems&nbsp;· computer vision&nbsp;· FastAPI&nbsp;· Next.js&nbsp;· full&#8209;stack AI engineering
+            LLM agents&nbsp;· retrieval systems&nbsp;· data analysis&nbsp;· computer vision&nbsp;· FastAPI&nbsp;· Next.js&nbsp;· full&#8209;stack AI engineering
           </p>
           <div className="mt-7 flex flex-wrap justify-end gap-3">
             <a href="#work" className="hero-action">View work <ArrowDownRight size={16} aria-hidden="true" /></a>

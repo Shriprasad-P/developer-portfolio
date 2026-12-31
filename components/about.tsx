@@ -136,7 +136,7 @@ export function About() {
           <div className="space-y-6 font-sans text-lg md:text-xl text-muted-foreground font-light leading-relaxed">
             <p>
             I&apos;m an AI-focused software engineer building agentic systems, research tools, and full-stack products.
-            My work spans LLM agents, retrieval systems, FastAPI/Next.js applications, computer vision, developer infrastructure,
+            My work spans LLM agents, retrieval systems, FastAPI/Next.js applications, data analysis, computer vision, developer infrastructure,
             and applied AI research.
             </p>
             <p>

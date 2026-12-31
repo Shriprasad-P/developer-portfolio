@@ -20,6 +20,8 @@ export type Project = {
   image: string
   imageAlt: string
   video?: ProjectVideo
+  /** Public dashboard. When set, `image` is a chart and is shown whole. */
+  dashboard?: string
   featured: boolean
 }
 
@@ -89,6 +91,44 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "ai-agents-github",
+    title: "AI Coding Agents on GitHub",
+    eyebrow: "Big Data Analysis",
+    description: "Measures how much code AI agents now submit on GitHub, and what happens to it, from 64 million public events.",
+    problem: "AI agents open more pull requests every month, but the usual public source had lost most of its recent events, so the numbers could not be trusted.",
+    engineering: [
+      "Processes 64 million events (41 GB) with PySpark into a star schema of 4.6 million pull requests.",
+      "Finds that five agents open about 1 in 6 new pull requests, up from 12% in September to 16% in late December 2026.",
+      "Checks 5,000 sampled pull requests through the GitHub API: 94% of Claude Code's were merged, but 89% of those had no review.",
+    ],
+    reliability: "Shares are a minimum, because an agent on an ordinary branch name is not counted. 14% of the sample could not be checked. Spark ran on one machine, not a cluster.",
+    technologies: ["PySpark", "Parquet", "Python", "GitHub GraphQL API", "Tableau", "pytest"],
+    github: "https://github.com/Shriprasad-P/ai-agents-github",
+    image: "/projects/ai-agents-merge-rates.png",
+    imageAlt: "Bar charts by agent. Merged: Claude Code 94%, Codex 90%, everyone else 85%, Cursor 78%, Devin 76%, Copilot 70%. Merged with no review: from 89% for Claude Code to 50% for Copilot.",
+    dashboard: "https://public.tableau.com/app/profile/shriprasad.patil/viz/AIcodingagentsonGitHub/AIagentsopen1in6newpullrequestsandmostgetmergedwithnoreview",
+    featured: true,
+  },
+  {
+    slug: "upi-payments-analysis",
+    title: "UPI Payments Analysis",
+    eyebrow: "Data Analysis",
+    description: "Shows where a payments app should grow next, using 40.4 billion PhonePe payments across 36 states.",
+    problem: "Growth is slowing, and signing up more merchants looks like the obvious fix. The data does not support it.",
+    engineering: [
+      "Models about 5,100 public files as a star schema and answers five questions in SQL with CTEs and window functions.",
+      "Finds six states that together sit about 5 billion payments a quarter below the national usage rate.",
+      "Shows that merchant cover does not explain usage: the correlation is -0.06 across 19 large states.",
+    ],
+    reliability: "Every district and category total matches its state total. The data covers PhonePe only, not all UPI, and counts registered users rather than active ones.",
+    technologies: ["SQL", "Python", "Pandas", "Excel", "Tableau", "pytest"],
+    github: "https://github.com/Shriprasad-P/upi-payments-analysis",
+    image: "/projects/upi-usage-gap.png",
+    imageAlt: "Bar chart of extra payments a quarter if usage rose to the national average: Uttar Pradesh 1,380 million, Tamil Nadu 1,109, Gujarat 773, West Bengal 605, Kerala 592, Punjab 512",
+    dashboard: "https://public.tableau.com/app/profile/shriprasad.patil/viz/UPIusagegapbystatePhonePePulse/SixstatesholdmostofUPIsusagegaponPhonePe",
+    featured: true,
+  },
+  {
     slug: "deepvisionsuit",
     title: "DeepVision Suite",
     eyebrow: "Computer Vision & Explainable AI",
@@ -103,25 +143,6 @@ export const projects: Project[] = [
     image: "/abstract-neural-network-visualization-dark-theme.jpg",
     imageAlt: "Abstract neural-network visualization representing explainable computer vision",
     video: { src: "/demos/deepvision-suite.mp4", srcSmall: "/demos/deepvision-suite-720.mp4", poster: "/demos/deepvision-suite.webp", captions: "/demos/deepvision-suite.vtt", length: "43 seconds" },
-    featured: true,
-  },
-  {
-    slug: "smart-search-vlm",
-    title: "Smart-Search-VLM",
-    eyebrow: "Open-Source Contribution",
-    description: "Document search for an open-source Mac app, created by githubbermoon, that searches the files on your own computer.",
-    problem: "The app could search images and media, but not the documents stored beside them.",
-    engineering: [
-      "Reads ten document formats, including PDF, DOCX, PPTX, XLSX, and HTML, and splits each file by page, slide, or sheet.",
-      "Stores the passages in the app's existing SQLite and LanceDB search, so a result points to the exact page.",
-      "Adds six tests; all 76 tests in the project suite pass.",
-    ],
-    reliability: "The pull request is open and under review. Scanned PDFs without selectable text are not supported yet.",
-    technologies: ["Python", "SQLite", "LanceDB", "pypdf", "SwiftUI", "macOS"],
-    github: "https://github.com/githubbermoon/smart-search-vlm/pull/3",
-    image: "/demos/smart-search-vlm.webp",
-    imageAlt: "Search result showing the matching page of a PDF",
-    video: { src: "/demos/smart-search-vlm.mp4", srcSmall: "/demos/smart-search-vlm-720.mp4", poster: "/demos/smart-search-vlm.webp", captions: "/demos/smart-search-vlm.vtt", length: "43 seconds" },
     featured: true,
   },
   {
@@ -166,7 +187,6 @@ export const mergedContributions: Contribution[] = [
 export const activeContributions: Contribution[] = [
   { ecosystem: "n8n", pullRequest: "PR #35544", status: "Open", url: "https://github.com/n8n-io/n8n/pull/35544" },
   { ecosystem: "Poetry", pullRequest: "PR #11007", status: "Open", url: "https://github.com/python-poetry/poetry/pull/11007" },
-  { ecosystem: "Smart Search VLM", pullRequest: "PR #3", status: "Open", url: "https://github.com/githubbermoon/smart-search-vlm/pull/3" },
 ]
 
 export const collaborativeContribution: Contribution = {
@@ -243,6 +263,7 @@ export const certifications: Certification[] = [
 
 export const technicalStack = [
   { label: "AI / ML", items: ["Python", "PyTorch", "TensorFlow", "scikit-learn", "LLMs", "RAG", "AI Agents", "Computer Vision", "OpenCV"] },
+  { label: "Data", items: ["SQL", "PySpark", "Pandas", "Tableau", "Excel", "Star Schema"] },
   { label: "Backend", items: ["FastAPI", "REST APIs", "WebSockets", "PostgreSQL", "Redis", "MySQL", "Firebase"] },
   { label: "Frontend", items: ["TypeScript", "JavaScript", "React", "Next.js"] },
   { label: "Infrastructure", items: ["Docker", "Git", "GitHub", "Linux", "CI/CD"] },

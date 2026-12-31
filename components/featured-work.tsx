@@ -13,20 +13,30 @@ export function FeaturedWork() {
             <h2 id="work-title" className="section-title">Featured <em>Work</em></h2>
           </div>
           <p className="max-w-md font-mono text-xs leading-6 text-white/50">
-            Work built around grounded AI, controlled execution, and explainable models.
+            Work built around grounded AI, controlled execution, and data you can check.
           </p>
         </div>
 
         <div className="grid gap-7">
           {projects.map((project, index) => (
             <article key={project.slug} className="project-card group grid overflow-hidden border border-white/10 bg-white/[0.025] lg:grid-cols-[0.92fr_1.08fr]">
-              <div className={`relative overflow-hidden border-b border-white/10 lg:min-h-full lg:border-b-0 lg:border-r ${project.video ? "" : "min-h-64"}`}>
+              <div className={`relative overflow-hidden border-b border-white/10 lg:min-h-full lg:border-b-0 lg:border-r ${project.video || project.dashboard ? "" : "min-h-64"}`}>
                 {project.video ? (
                   <div className="flex h-full flex-col justify-center bg-black">
                     <DemoVideo title={project.title} video={project.video} />
                     <p className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-5 py-4 font-mono text-xs text-white/75">
                       <span className="whitespace-nowrap tracking-[0.24em]">PROJECT 0{index + 1}</span>
                       <span className="whitespace-nowrap">Demo, {project.video.length}</span>
+                    </p>
+                  </div>
+                ) : project.dashboard ? (
+                  <div className="flex h-full flex-col justify-center bg-black">
+                    <a href={project.dashboard} target="_blank" rel="noreferrer" className="block bg-white p-4 sm:p-6" aria-label={`Open the ${project.title} dashboard`}>
+                      <Image src={project.image} alt={project.imageAlt} width={1600} height={680} sizes="(min-width: 1024px) 42vw, 100vw" className="h-auto w-full" />
+                    </a>
+                    <p className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-5 py-4 font-mono text-xs text-white/75">
+                      <span className="whitespace-nowrap tracking-[0.24em]">PROJECT 0{index + 1}</span>
+                      <span className="whitespace-nowrap">Interactive dashboard</span>
                     </p>
                   </div>
                 ) : (
@@ -78,9 +88,16 @@ export function FeaturedWork() {
                   </div>
                 </details>
 
-                <a href={project.github} target="_blank" rel="noreferrer" className="project-link mt-8" aria-label={`View ${project.title} on GitHub`}>
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                {project.dashboard && (
+                  <a href={project.dashboard} target="_blank" rel="noreferrer" className="project-link" aria-label={`Open the ${project.title} dashboard`}>
+                    Open dashboard <ArrowUpRight aria-hidden="true" size={17} />
+                  </a>
+                )}
+                <a href={project.github} target="_blank" rel="noreferrer" className="project-link" aria-label={`View ${project.title} on GitHub`}>
                   <Github aria-hidden="true" size={17} /> {project.github.includes("/pull/") ? "View pull request" : "View source"} <ArrowUpRight aria-hidden="true" size={17} />
                 </a>
+                </div>
               </div>
             </article>
           ))}
