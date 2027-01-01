@@ -47,7 +47,7 @@ export type Contribution = {
 export const profile = {
   email: "shriprasadpatil8@gmail.com",
   github: "https://github.com/Shriprasad-P",
-  linkedin: "https://www.linkedin.com/in/shriprasadpatil2001",
+  linkedin: "https://www.linkedin.com/in/shrip21",
   huggingFace: "https://huggingface.co/Shriprasad-P",
 }
 
